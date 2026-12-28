@@ -116,6 +116,53 @@ def labels(a):
     return [x + 1 for x in a]
 
 
+def check_nonhexads(octad, octads):
+    other = min(b for b in octads if len(set(octad) & set(b)) == 2)
+    points = tuple(sorted(set(octad) ^ set(other)))
+    transport = orbit(GENERATORS, points)
+    need(len(points) == 12 and len(transport) == 2576, 'dodecad orbit')
+    stabilizer = Chain(IDENTITY)
+    for block, t in transport.items():
+        for g in GENERATORS:
+            image = tuple(sorted(g[i] for i in block))
+            stabilizer.add(mul(inverse(transport[image]), mul(g, t)))
+    need(stabilizer.order() == 95040, 'M12 order')
+    hexads = {frozenset(points).intersection(b) for b in octads}
+    hexads = {b for b in hexads if len(b) == 6}
+    fives = [p for b in hexads for p in itertools.combinations(sorted(b), 5)]
+    need(len(fives) == len(set(fives)) == math.comb(12, 5), 'hexad design')
+
+    fixed = points[:4]
+    remaining = points[4:]
+    L = group(stabilizer.gens, fixed)
+    need(L.order() == 8 and len(orbit(L.gens, remaining[:1])) == 8, 'regular stabilizer')
+    need(len(orbit(stabilizer.gens, fixed, ordered=True)) == math.perm(12, 4),
+         'ordered four-set orbit')
+    elements = orbit(L.gens, IDENTITY, ordered=True)
+    commutators = {mul(inverse(mul(a, b)), mul(b, a)) for a in elements for b in elements}
+    need(len(commutators) == 2, 'commutator subgroup')
+    g = next(h for h in commutators if h != IDENTITY)
+    need(mul(g, g) == IDENTITY and all(g[x] != x for x in remaining), 'commutator action')
+    choices = []
+    for x in remaining:
+        valid = []
+        for y in remaining:
+            if y == x:
+                continue
+            selected = frozenset((*fixed, x, y))
+            moved = frozenset(g[i] for i in selected)
+            if selected in hexads or y == g[x]:
+                continue
+            need(len(selected ^ moved) == 4, 'nonhexad moved letters')
+            valid.append(y)
+        need(len(valid) >= 5, 'nonhexad completion')
+        choices.append(len(valid))
+    return {'order': stabilizer.order(), 'dodecad': labels(points), 'hexads': len(hexads),
+            'fixed': labels(fixed), 'regular_stabilizer': L.order(),
+            'commutator_images': labels(g[x] for x in remaining),
+            'allowed_sixth_letters_per_fifth': choices}
+
+
 def main():
     full = group(GENERATORS)
     need(full.order() == 244823040, 'M24 order')
@@ -141,6 +188,7 @@ def main():
     need(len(heptads) == 253, 'derived design')
     report = {'labels': '1-based', 'M24_order': full.order(), 'octad_seed': labels(octad),
               'octads': len(octads), 'heptads': len(heptads), 'cases': []}
+    report['M12_s5_t6'] = check_nonhexads(octad, octads)
     cases = [('M23_s5_t6', (0,), (1,2), 4, 5, heptads, 20160),
              ('M24_s5_t6', (), (0,1), 4, 5, (), 443520),
              ('M24_s6_t8', (), (0,1,2), 5, 6, octads, 20160)]

@@ -22,10 +22,12 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends texlive-latex-recommended lmodern
           mkdir -p build
-          for pass in 1 2 3; do
-            pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=build subsets.tex
+          for source in subsets.tex companion/definable.tex; do
+            for pass in 1 2 3; do
+              pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=build "$source"
+            done
           done
-          if grep -aE 'Warning|Overfull|Underfull|Missing character|undefined references|multiply defined' build/subsets.log; then
+          if grep -aE 'Warning|Overfull|Underfull|Missing character|undefined references|multiply defined' build/subsets.log build/definable.log; then
             exit 1
           else
             test "$?" -eq 1

@@ -1,0 +1,310 @@
+\section{Certificates and rational links}\label{app:thin-transfer}
+
+We give the details of two transfers used in the proof. The first
+passes from a formula to boundedly many witnesses. The second
+passes from a line of geometric solutions to many rational links.
+A finite set invariant under Frobenius can have no rational point,
+so invariance alone cannot give either conclusion.
+
+\subsection{Certificates over the base field}\label{app:certificates}
+
+Here is the precise form of~\cite[Lemma~3.1]{Definable} used in
+Section~\ref{thin:section} and Appendix~\ref{sec:sqrt}. Over the
+ultraproduct $F$, a definable set is a finite union of images
+$\pi(Y(F))$, with $\pi\colon Y\to V$ a finite \'etale surjection
+onto a smooth locally closed subvariety of the ambient space.
+Both $Y$ and $V$ can be taken geometrically integral. In particular
+the number of witnesses over each input is bounded. The
+presentation transfers to the finite factors simultaneously
+for all inputs, with the chosen parameters.
+
+We recall the proof, since rational image and geometric image play
+different roles. It suffices to represent Boolean combinations of
+rational images of finite type maps to $V$. This allows induction
+on formulas, since an existential quantifier just composes a map
+with a projection. Stratify the base by disjoint smooth geometric
+pieces permuted by Galois. Pieces moved by Frobenius have no
+rational points. Work on one fixed piece and write $K=F(V)$.
+
+Stratify each geometric generic fibre in the same manner.
+The finite partition and its conjugates are defined over a finite
+normal extension of $K$. Its maximal separable subextension $E$
+is Galois. Over the normalisation in $E$ the remaining change
+of base is purely inseparable and induces a bijection on geometric
+points and on rational points over perfect fields. Shrink $V$ so
+that the separable cover is \'etale and the fibre partitions,
+their geometric integrality and their permutation rules spread.
+One can make the purely inseparable change finite radicial on
+this open. Over a rational input, a fixed fibre piece descends
+to $F$ and has an $F$-point by Lang--Weil. Conversely, the piece
+containing an $F$-point is fixed. Thus the Boolean test depends
+only on the permutation of the pieces by Frobenius.
+
+To obtain certificates for each accepted permutation, put
+$F_c=E\cap\overline F$. Let $\sigma$ generate the absolute
+Galois group of $F$, using the field-size powers in the factors.
+For an accepted $\gamma\in\Gal(E/K)$ inducing $\sigma$ on $F_c$,
+write $b$ for its order. The degree-$b$ extension $F_b/F$
+contains $F_c$. In $EF_b$ the actions $\gamma$ and $\sigma$
+agree on the overlap and define an automorphism of order $b$.
+Its fixed field has constant field $F$ and after adjoining $F_b$
+recovers $EF_b$. The resulting twist is geometrically integral.
+Its rational lifts are precisely the geometric lifts on which
+Frobenius acts as prescribed. Taking all accepted twists gives
+the desired images on an open. Induction on the base dimension
+handles the complement.
+
+This argument concerns the given base fields. In Appendix~\ref{sec:sqrt}
+we extend the polynomial systems for counting witnesses, without
+assuming that the original formulas still describe those images
+over the extension fields.
+
+\subsection{Which steps use the density?}\label{app:transfer-costs}
+
+We spell out how the inputs of~\cite{Definable} enter
+Proposition~\ref{thin:geometry}. The hypothesis $a^s q\to\infty$
+is a sufficient condition. In particular it need not give
+$a^{s+1}q\to\infty$, so the thinner-graph proposition of that
+article cannot by itself justify the transfer.
+
+\paragraph{Changing the incidence.}
+Each discarded closed edge locus costs $O(q^{2s-2})$ points.
+The potentially larger loss comes from passing to covers.
+In the matched diagram of~\cite[Section~4]{Definable}, a finite
+geometric deck group $D_0$ acts transitively on the set $S_e$
+of matched lifts of an old edge $e$. For every rational $e$
+on the open,
+\[
+             \frac1{|D_0|}\sum_{g\in D_0}
+             |\operatorname{Fix}_{S_e}(g\sigma)|=1.
+\]
+Indeed for each lift there are $|D_0|/|S_e|$ ways to bring its
+Frobenius image back to it. Sum this equality over the actual
+surviving edges, even if their set is arbitrary. One twist keeps
+at least their average number of lifts. At a fixed lifted label
+each old neighbour has at most one matched lift, preserving
+the two common-neighbour bounds. A nontrivial matching of
+degree $b$ divides both generic solution degrees by $b^{s-1}$
+by~\cite[(4.2)]{Definable}. These positive integers allow only
+boundedly many changes.
+
+\paragraph{From two cuts to every proper cut.}
+The geometric inputs at termination are separated smooth
+neighbourhoods, geometric integrality of the general double cuts
+and generic \'etaleness of the two maps for $s$ inputs. We recall
+why no density is needed to pass to $h<s$ inputs. Put
+$\kappa=\overline F$. The variety of a row and $h$ incident
+columns is smooth and integral over $\kappa$, of dimension
+$s+h(s-1)$. Forgetting $s-h$ entries of an \'etale $s$-input
+configuration shows that the map to $X^h$ is dominant and
+generically smooth. The geometric generic fibre is cut out by
+$h$ equations in the smooth row space and is pure of dimension
+$s-h$. The nonsmooth locus of the projection is proper in the
+integral total space, so its geometric generic fibre has dimension
+at most $s-h-1$. Thus every geometric component of the cut is
+generically reduced. As a local complete intersection the cut has
+no embedded associated primes, so it is reduced.
+
+Each component of the fibre square dominating $X^h$ has dimension
+\[
+                   hs+2(s-h)=2s+h(s-2).
+\]
+The two rows are distinct at its generic point, as the diagonal
+has smaller dimension. Their common neighbourhood has dimension
+at most $s-2$ by separation. Consequently the pair of rows must
+be general or we would lose at least one dimension. Over such a
+pair the $h$ columns vary in a product of geometrically integral
+double cuts. This leaves just one dominating component. Were the
+geometric generic fibre reducible, pairs on the same and on
+different components would give two distinct Galois-invariant
+unions of components of the square. This proves geometric
+integrality, as in~\cite[Theorem~6.2]{Definable}.
+
+\paragraph{Using the surviving graph.}
+The rectangle count~\eqref{thin:rectangles} is needed to ensure
+that a component of the ordered solution cover over $P^s$ actually
+dominates $X^h$. Once it does, the $s$ rows vary over that generic
+column tuple in an open of a product of $s$ copies of the integral
+cut. This proves uniqueness and regularity, as required for
+descent. Here $h<s$ is essential.
+
+For the degree bounds, the two extra counting inputs are the
+lower moment $\sum_p d_p^s\gg a^s q^{s^2}$ and the upper bound
+$O(q/a)$ for useful columns in a subspace of dimension at most
+$s$, both proved in Section~\ref{thin:section}. The former exceeds
+the upper bound from the bounded-degree rank moment of~\cite[Proposition~7.2]{Definable}
+by the factor $a^s q$. The latter forces the section span on a
+class fibre of dimension $d\ge2$ to have dimension at least
+$s+d-1$, using $a^2q\to\infty$. The subsequent restrictions of
+sections and genus inequalities concern the geometric incidence.
+In particular we use only the degrees $D_P,D_X\ge 2s-2$ proved
+in this way. No comparison of genera from Sections~11--15
+of~\cite{Definable} enters the sparse result.
+
+\subsection{Rational links in the projective cases}
+\label{app:thin-links}
+
+The following argument supplies the rational links used in both
+Sections~16.4 and~17.3 of \cite{Definable}. We fix the projective field size $u$ independently of $q$.
+Suppose first that
+\[
+ \mathrm{PSL}_d(u)\le G\le\mathrm{P\Gamma L}_d(u),\qquad d\ge4,
+\]
+in the natural projective point action, with the descended lines
+and planes. We use three geometric inputs. Every pair of distinct solution labels is independent, its common
+row variety is geometrically integral, and the full row fibres are
+geometrically integral of dimension $s-1$.
+
+Fix a solution $x$ and one of the input rows $p$. Write $K$ for the
+function field of the ordered input-row product over $\overline F$, $E$ for the splitting
+field, $K_x=K(x)$, and $C=\overline F(p,x)$. Extending constants from
+$C$ to an algebraic closure gives the subgroup
+\[
+ N_x=\operatorname{Gal}\bigl(E/(E\cap K_x\overline C)\bigr)
+       \mathrel{\triangleleft}G_x.
+\]
+Normality follows since $K_x\overline C/K_x$ is normal.
+Purely inseparable extensions of constants do not affect the
+orbits of this finite separable cover. The subgroup $N_x$ is
+transitive on the remaining solutions. To see this, consider the
+ordered pair component of~\cite[Lemma~6.4]{Definable}. Over a
+general pair $x,y$ its fibre is open and dense in the product of
+$s$ copies of the geometrically integral common row variety.
+Projection to the factor $p$ is dominant. Thus $(p,x,y)$ is general
+in the incidence of one row and two columns, of dimension $3s-2$.
+Over $(p,x)$, the column $y$ ranges in the geometrically integral
+full neighbourhood of $p$. After fixing $p,x,y$, the other $s-1$
+rows still range over a dense open of their product, which is
+geometrically integral. Hence the ordered-pair variety has
+geometrically integral generic fibre over $(p,x)$. This gives
+the asserted transitivity of $N_x$.
+
+We need the stronger fact that $N_x$ is transitive on ordered distinct
+$y,z$ on a line through $x$, with neither equal to $x$.
+Put $m_0=d-1\ge3$ and use coordinates $[a:b]$ with $x=[1:0]$.
+We use the simplicity of $\PSL_{m_0}(u)$ and the perfection of
+$\SL_{m_0}(u)$ for $m_0\ge3$, also in characteristic two
+\cite[Section~16.4.1]{Definable}. The point stabiliser contains
+\[
+ U=\{[a:b]\mapsto[a+\ell(b):b]\},\qquad L=\mathrm{SL}_{m_0}(u).
+\]
+The group induced on the lines through $x$ is between
+$\mathrm{PSL}_{m_0}(u)$ and $\mathrm{P\Gamma L}_{m_0}(u)$.
+The image of $N_x$ is normal and transitive there. It contains the
+simple group $\mathrm{PSL}_{m_0}(u)$. Otherwise its intersection with
+that group would be trivial and the two normal groups would
+centralise each other. The centraliser of the doubly transitive
+$\mathrm{PSL}_{m_0}(u)$ is trivial. A commuting permutation sends a
+point to a point fixed by its stabiliser, and only the original
+point is fixed. This would make the image of $N_x$ trivial.
+
+An element moving a line through $x$ does not centralise $U$, because
+the kernels of evaluation of linear forms distinguish those lines.
+The group $U$ is normal in $G_x$ since the semilinear point
+stabiliser conjugates translations of this form to one another.
+Hence $1\ne[N_x,U]\le N_x\cap U$,
+which is invariant under $L$. Since $L$ is transitive on nonzero
+linear forms, $U\le N_x$. Modulo $U$, a lift in $N_x$ of a projective
+linear transformation on the lower coordinates is a linear matrix
+up to a scalar. To see this, a semilinear transformation inducing
+the identity on a projective space of positive dimension fixes every
+coordinate ratio, so its field component is trivial. Thus the lower
+linear image of $N_x$ contains a scalar multiple of each member of
+$L$. Commutators remove scalars, and perfection of $L$ gives the
+whole $L$ in that image. Since $U\le N_x$, upper translation parts
+can be removed as well, so $L\le N_x$.
+
+Now $L$ is transitive on directions. On a fixed direction $b=e_1$,
+the lower matrix $\operatorname{diag}(t,t^{-1},1,\ldots,1)$ rescales
+the affine coordinate $a$ by $t^{-1}$. The group $U$ translates $a$.
+This gives all affine transformations of that line minus $x$, and
+proves the required transitivity on ordered distinct $y,z$.
+
+The component recording these collinear triples therefore has
+geometrically irreducible generic fibre over $(p,x)$. Its image in
+$(p,x,y,z)$ has the same property and relative dimension $s-1$. Indeed,
+the point $y$ varies generally in the row and $z$ has finitely many
+choices on $xy$. Arithmetic invariance of lines makes this image
+defined over the ground field. Retain a dense open of its closure in the constructible image,
+imposing the good pair conditions of
+Appendix~\ref{app:thin-exceptions}. Shrink the edge base so that
+the geometric fibres are irreducible of dimension $s-1$. For
+point counting use the reduced supports in the finite fields.
+Equivalently, in positive characteristic one can first spread the
+reduced geometric generic fibre after a finite purely inseparable
+base change, as in~\cite[Section~3.1]{Definable}. This gives a
+bijection at every rational input on a suitable open.
+Uniform Lang--Weil supplies $\gg q^{s-1}$ rational pairs $(y,z)$ over each
+rational edge $(p,x)$ in that base open. There are at most $u-1$
+choices of $z$ for each $y$. Consequently $x$ has
+$\gg q^{s-1}$ full neighbours linked to it, where linked means that
+$xy$ has a rational point different from its endpoints.
+
+In Section~16.4 the hypothesis is specifically that the socle is
+$\mathrm{PSL}_d(u)$ in its natural point action or its dual. The two
+orbits of the pointwise stabiliser of a pair in the socle have
+sizes $u-1$ and $D_X-u-1$ off that pair. The smaller one
+recovers the other points of the line. The arithmetic group
+normalises the characteristic socle and so preserves the lines. Independent $s$-tuples force $d\ge s\ge5$.
+This is exactly the natural-socle hypothesis used when excluding
+the projective families in Section~19.1 of \cite{Definable}.
+For Section~17.3, preservation of dependence already preserves lines.
+When $u>2$, the projective containment there gives the displayed
+hypothesis with $d\ge4$, and the proof applies since $m_0\ge3$.
+When $u=2$, including the exceptional $A_7$ action in degree fifteen,
+the third point on a line is unique. Descent fixes it under Frobenius,
+so every good rational pair is linked. No assertion about a simple
+socle in that exceptional action is needed.
+
+\subsection{Uniform exceptional sets and their sparse cost}
+\label{app:thin-exceptions}
+
+Let $S_j$ denote the variety of one row and $j$ ordered incident
+columns. On the full vertex opens it is geometrically integral of
+dimension $s+j(s-1)$. It is a fibre product of smooth geometrically
+integral neighbourhoods over the integral row space. A generic
+identity on $S_j$ therefore fails on a fixed constructible subset
+of dimension at most $s+j(s-1)-1$. Its rational point count is
+$O(q^{s-1}Q^j)$, where $Q=q^{s-1}$.
+
+To apply this observation, first make all finite constructions on
+finite covers of the input opens. Encode a finite configuration by
+its symmetric coefficients, including each marked incidence relation.
+Monodromy invariance and regularity of the input-row extension over
+an independent column tuple descend these coefficients to that tuple.
+Arithmetic invariance descends them to the ground field. Remove
+branch, coincidence and undefined-map loci. For identities involving
+derived points, test the identity on the finite cover carrying all
+those points and remove the finite image of its failure locus.
+This image is proper because the identity holds at every generic
+label configuration in question. Thus all required reorderings and
+all derived identities hold simultaneously on fixed opens. This
+argument does not assert that arbitrary open conditions remain dense
+under every derived substitution. The identities hold on the labels
+themselves.
+
+For the projective construction these conditions say that all points
+on a pair line remain incident to the row, any two distinct points
+of that line recover it, and a noncollinear triple carries the
+consistent finite plane with all its lines. In a plane with rational
+vertices $a,b,c$, suppose $ab$ and $ac$ are linked. Choose rational
+third points $v$ and $w$ on those two lines. The line $vw$ meets
+$bc$ in one point different from $b,c$. Frobenius fixes that unique
+intersection, so it is rational. Thus linkage is transitive on the
+good triples. This proves transitivity without assuming that every
+point on a Frobenius-stable line is rational.
+
+All good loci just specified are generic on the relevant $S_j$.
+For $s\ge5$ the identities use at most four independent columns.
+For $s=4$, an independent quadruple with one input row has
+transcendence degree sixteen, equal to $\dim S_4$. Hence it is
+also general on $S_4$. The triple identities in the projective
+case are on noncollinear, hence independent, triples. In the affine case the identities use the independent subtuples of
+the construction in~\cite[Sections~16.3 and~17.2]{Definable}. These facts justify
+the same proper-locus estimate at the endpoint $s=4$.
+
+Include the complement of the rational-link open among the
+one-edge exceptions. Taking the finite union of these loci gives
+\eqref{thin:collision-errors}. The argument bounds the sum of
+errors over all rows. It places no pointwise genericity condition
+on the chosen subsets of a row.

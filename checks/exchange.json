@@ -1,4 +1,49 @@
 {
+  "M12_s5_t6": {
+    "allowed_sixth_letters_per_fifth": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "commutator_images": [
+      13,
+      20,
+      12,
+      18,
+      9,
+      7,
+      11,
+      8
+    ],
+    "dodecad": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      18,
+      20
+    ],
+    "fixed": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "hexads": 132,
+    "order": 95040,
+    "regular_stabilizer": 8
+  },
   "M24_order": 244823040,
   "cases": [
     {

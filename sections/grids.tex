@@ -181,55 +181,152 @@ by local injectivity.
 \end{proof}
 
 \begin{lemma}[Simultaneous marks on a selected list]\label{grids:marks}
-For the restricted row cover and certificates just constructed,
-some representative of the Frobenius coset of the marked cover
-fixes one mark above each entry of a selected $T$-list.
-The ordered list lies on a Frobenius-fixed component carrying
-$\gg q^N$ rational row-label tuples with all these marks realised.
+For the row cover and certificates above, an element of the
+arithmetic Frobenius coset fixes one mark above each entry of a
+selected ordered $T$-list. One selected component defined over $F$
+therefore carries $\gg q^N$ rational row-label tuples realising
+the whole list.
 \end{lemma}
 
 \begin{proof}
-We choose the blocks before passing to rational points.
-\begin{itemize}
-\item In dimension four use~\cite[Proposition~27.3]{Definable}.
-For the alternating and symmetric actions in higher dimensions
-use~\cite[Corollary~27.2]{Definable}, which supplies at least
-$D_X-2\ge T$ marked columns.
-\item For $M_{23}$ and $M_{24}$ in the table, the adjusted block
-permutation in~\cite[Proposition~27.1]{Definable} is the identity.
-The simultaneous correction of~\cite[Theorem~21.1]{Definable}
-works on any six positions and, for $M_{24}$, on any eight-set
-which is not an octad. Use the sets chosen above.
-\item For $M_{12}$ the adjusted block permutation is again the
-identity. Here the cited theorem gives some six-set. In its
-proof~\cite[Section~24]{Definable}, four letters are fixed and
-$g$ is a nonidentity element of the derived group of their
-pointwise stabiliser. Its action on the other eight is fixed-point
-free. Choose a fifth letter $x$. Among the seven remaining
-letters avoid both $g(x)$ and the unique hexad completion of the
-first five. This gives a nonhexad moved by $g$. The support
-argument of that proof applies unchanged. A nonzero annihilating
-character supported there would need all six letters, since
-\cite[Section~23]{Definable} excludes smaller supports. Subtracting
-its translate by the lift of $g$ normalised at the four fixed
-letters gives a nonzero annihilating character supported on at
-most four letters, a contradiction.
-\end{itemize}
+The assertion about one element matters here. Separate applications
+of a one-column result could give disjoint sets of row tuples.
 
-In the Mathieu cases in the table the underlying geometric group
-does not change after the row-cover pullback, by
-\cite[Lemma~25.1]{Definable}. In the other cases the selected
-lists on the row cover also project to selected lists over $P^s$,
-as in~\cite[Proposition~27.3]{Definable} or by uniqueness.
-Lift the corrections as in the proof of
-\cite[Corollary~27.2]{Definable}. Apply \cite[Lemma~28.1]{Definable} directly
-to the $T$ fixed marks just obtained. In the Mathieu cases of the
-table we need a longer selected list than the $s$-list in the
-statement of \cite[Theorem~28.2]{Definable}. As in its proof,
-the simultaneous sheet maps from a single twist recover one label
-per column by radicial recovery. The projection of the twist to
-the ordered solution cover lies on a Frobenius-fixed component.
-This realises the whole list on $\gg q^N$ rational row-label tuples.
+We use Sections~25--27 of~\cite{Definable} from the point where
+they have a full incidence and certificates. Their geometric
+inputs are the proper cuts, separable solution covers, degrees,
+independent lists and group actions in
+Proposition~\ref{thin:geometry}. Their arithmetic inputs are the
+row cover and compatible certificates constructed in the proof
+of Proposition~\ref{grids:rich}. No lower bound on surviving
+edges in the cell pair enters these steps.
+
+\paragraph{The marked cover.}
+We describe the construction of~\cite[Sections~25--26]{Definable}
+on the restricted cell pair. Write $R_0$ for the separable row cover,
+$Y$ for the edge certificate after taking its separable part and
+$B_*$ for a suitable open in $R_0^s$. The discarded radicial maps
+have one-point fibres on rational points over perfect fields.
+In particular the separable part of a column label determines the
+original label uniquely. Let $X'$ be the normalisation of $X$ in
+the relative algebraic closure of $F(X)$ in $F(Y)$. It is
+geometrically integral since $F(X')$ is a subfield of the regular
+extension $F(Y)/F$. It maps to the separable column-label space. The map $Y\to X$ is separably
+generated, since the edge cover is generically \'etale over the
+smooth pullback incidence. Hence $Y\to X'$ has geometrically
+integral generic fibre.
+
+A mark over $x$ consists of one $x'\in X'$ over $x$ and $s$ edge
+certificates with this same $x'$, one for each row. Take the
+component of $Y\times_{X'}\cdots\times_{X'}Y$ dominating $X'$.
+The geometric integrality of the generic fibre makes it unique and
+geometrically integral. Each general fibre of $Y\to X'$ dominates
+the corresponding row fibre, by dimension and the integrality in
+\cite[Lemma~25.1]{Definable}. Taking products, the marks cover
+the ordinary pointed stars by a generically finite separable map.
+Over $B_*$ they give a geometrically connected finite \'etale
+cover $Z\to B_*$. Its sheets fall into $D_X$ blocks indexed by
+the underlying common columns.
+
+\paragraph{Choosing the blocks.}
+For $s=4$ the selected-list conclusion of
+\cite[Proposition~27.3]{Definable} has exactly the required length.
+For $s\ge5$ in a natural alternating or symmetric action use
+\cite[Corollary~27.2]{Definable}. It supplies $D_X-2\ge T$ marked
+blocks and every $T$-list is allowed.
+
+The remaining groups are $J=M_{12},M_{23}$ or $M_{24}$ in the
+actions of our table. They survive the pullback to $B_*$ in full
+by~\cite[Lemma~25.1]{Definable}. We recall the precise input from
+\cite[Propositions~26.2 and~27.1]{Definable}. The geometric group
+$W$ on marks projects onto $J$. In suitable coordinates an arithmetic
+representative $\theta$ and a finite permutation group $H$ satisfy
+\[
+ W\le H^{D_X}\rtimes J,\qquad
+ K=W\cap H^{D_X},\qquad \operatorname{pr}_i K=H\quad(1\le i\le D_X).
+\]
+Here $\theta$ normalises $W$, fixes all blocks setwise and acts on
+each by a permutation in $\xi H$, where $\xi$ normalises $H$ and
+fixes a mark in the common model of a block. In this application the
+inverse image of $J$ is the entire geometric group. Thus the stable
+orbit of Proposition~27.1 consists of all the sheets of $Z$.
+
+It suffices to find an element in $\theta K$ whose coordinates on
+the required blocks are $H$-conjugate to $\xi$. This is the setup of
+\cite[Theorem~21.1]{Definable}. For $M_{23}$ we may correct any
+six blocks, so take the six chosen above. For $M_{24}$ we may
+correct any six at $s=5$ and any eight not forming an octad at
+$s=6$. Our selected eight-set satisfies this condition.
+
+\paragraph{Avoiding a hexad.}
+For $M_{12}$ at $s=5$ we need to control which six blocks the theorem
+corrects. We give the extra argument. By
+\cite[Lemma~21.2]{Definable}, after conjugating the coordinates
+in $H$, there is $R\triangleleft H$ such that $K$ maps onto the
+diagonal in $(H/R)^{12}$. The subgroup $K_0=K\cap R^{12}$
+projects onto each pair of factors. Let $C_0$ be its image in
+$(R/[R,R])^{12}$. We will find a nonhexad $S$ on which $C_0$
+projects onto all six factors. This suffices by
+\cite[Lemmas~21.4 and~23.1]{Definable}. The first lemma gives
+the full projection of $K_0$ onto $R^S$. The second first
+corrects modulo $R$ and then uses that projection to give the
+required conjugates of $\xi$ on $S$.
+
+Fix four letters. Their pointwise stabiliser $L$ has order eight,
+acts regularly on the remaining eight and has nontrivial derived
+group~\cite[Sections~23.1 and~24]{Definable}. Choose a nonidentity
+$g\in[L,L]$. A lift of $g$ in $W$ can be made trivial modulo $R$
+at \emph{all four} fixed letters at once. Indeed each lift
+normalises the diagonal modulo $R$, so its coordinates there
+differ by central elements. For two fixed letters the ratio of
+their coordinates is independent of the lift and gives a
+homomorphism $L\to Z(H/R)$, since the letters are fixed.
+It kills $g$. The four coordinates are therefore equal modulo
+$R$, and multiplication by one element of $K$ cancels them all.
+Conjugation by this normalised lift fixes the four corresponding
+factors of $R/[R,R]$ pointwise and preserves $C_0$.
+
+Write characters additively. A nonzero character annihilating
+$C_0$ cannot have support of size at most two, by the pair
+projections. For support of size three to five, choose one letter
+of the support and fix four others containing all remaining
+support letters. The normalised lift moves the chosen letter
+to a new letter outside the four fixed ones. Subtracting the transported character leaves a nonzero
+annihilator supported on just two letters, a contradiction.
+
+Now fix four letters again and choose a fifth $x$. Among the
+seven remaining letters choose $y$ avoiding $g(x)$ and the
+unique hexad completion of the first five. The resulting six-set
+$S$ is a nonhexad and $gS\ne S$. A proper projection of $C_0$
+onto $S$ would give, by finite abelian duality, an annihilator
+with support exactly $S$. Subtract its transport as before.
+The difference is nonzero on the symmetric difference of $S$
+and $gS$ and has support of size at most four. This contradiction
+proves the desired projection. Undoing the coordinate conjugations
+preserves each required conjugacy class.
+
+\paragraph{One component for the whole list.}
+Take the $T$-fold fibre product of $Z$ over $B_*$ and restrict
+to tuples in distinct blocks. This is again finite \'etale.
+The tuple of marked sheets just found is fixed by a single
+Frobenius representative in the arithmetic group. Its geometric
+monodromy orbit is therefore invariant under this representative,
+since the geometric group is normal. The corresponding geometric
+component descends to $F$, whose absolute Galois group is
+topologically generated by Frobenius. This gives the simultaneous
+realisation directly, in place of the general twist construction
+in~\cite[Lemma~28.1]{Definable}.
+
+This component is smooth and geometrically integral of dimension
+$N$. Forgetting the marks and row lifts sends it dominantly to
+one selected component of the ordered solution cover. Indeed the
+map has finite fibres and both dimensions are $N$. Prescribed
+dense opens on the selected components thus leave a dense open
+on our component. Lang--Weil gives $\gg q^N$ rational points
+there, with bounded multiplicity over the row base. Every point
+gives the whole ordered list, with one legitimate label per
+column by radicial recovery. We need a count on only one of the
+selected components and have made no choice of it in advance.
 \end{proof}
 
 The proposition gives a positive count on the union of the selected

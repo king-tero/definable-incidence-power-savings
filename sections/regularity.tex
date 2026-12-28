@@ -126,7 +126,8 @@ In doing this, the diagonal $I$ on the right of~\eqref{eq:clear}
 is the indicator of equality \emph{on $U_*$}.
 
 We spell out how to make a matrix on each extension field. Apply
-\cite[Lemma~3.1]{Definable} to every indicator used here, including
+the certificate construction of
+Appendix~\ref{app:certificates} to every indicator used here, including
 the positive level sets of the multiplicity. Each set is the image
 on rational points of finitely many finite covers of locally closed
 pieces. Both the membership test and the common bound on the number
@@ -253,28 +254,54 @@ alternating sum of traces on the stalks of
 $R^i\pi_!\overline{\mathbb Q}_\ell$. Constructibility, mixedness
 and the weight filtration~\cite[Theorems~3.3.1 and~3.4.1(ii)]{DeligneII}
 give a finite stratification into smooth connected locally closed
-strata on which $g_n$ is a virtual sum of traces of pure lisse
-sheaves of integral weights. Trace is additive on a filtration.
-On a stratum of dimension $d_0$ write the virtual trace as the
-difference of two sums, repeating terms for integer coefficients.
-This is precisely the input to \cite[Theorem~3.5]{Xu}, which allows
-cancellation even within a weight. Take threshold $w-d_0$ and the
-second moment. Either $|g_n(x)|\le C Q^{(w-d_0)/2}$ at every point
-over every extension, where $C$ is the sum of the ranks on both
-sides, or the sum of squares on the stratum divided by
-$Q^{w+1}$ has limsup at least one. The hypothesis excludes the
-second alternative by nonnegativity. Summing the first bound over
-$O(Q^{d_0})$ points on each stratum proves~\eqref{eq:gap}.
+strata. On each stratum $Y$ of dimension $d_0$, additivity of
+trace on a filtration expresses $g_n$ as the difference of the
+trace functions of two direct sums of pure lisse sheaves of
+integral weights. Repeated summands account for the integer
+coefficients. Apply
+Xu's virtual-trace dichotomy~\cite[Theorem~3.5, p.~19]{Xu}, with
+weight threshold $w-d_0$ and moment parameter $s=1$. It says that
+either
+\[
+ |g_n(x)|\le C_Y Q^{(w-d_0)/2}
+ \quad\text{for every }n\ge1\text{ and }x\in Y(\F_{q^n}),
+\]
+or
+\[
+ \limsup_{n\to\infty}Q^{-(w+1)}
+       \sum_{x\in Y(\F_{q^n})}|g_n(x)|^2\ge1.
+\]
+Here the base field and the sheaves are fixed. The constant $C_Y$ is the sum
+of their ranks, including multiplicities on both sides of the
+virtual difference. The hypothesis of~\eqref{eq:gap} excludes the
+second alternative because each stratum contributes a nonnegative
+quantity. Since $|Y(\F_{q^n})|=O_Y(Q^{d_0})$, the first alternative
+gives $O_Y(Q^w)$ for its contribution. There are finitely many
+strata. This proves~\eqref{eq:gap}, with a constant allowed to depend
+on the fixed base field and systems. No uniform rank bound is used
+at this step. Smooth connected strata are integral over the base
+field. Xu's theorem allows them to become disconnected after
+extension of the base field.
 
-The other input is a uniform bound for the length of an exponential
-sum. For the zero set of polynomials of degrees at most $D\ge1$ in
-$m'\ge1$ affine variables the point count over $\F_Q$ is a sum of
-terms $\pm z^n$ of length at most $3(24D+12)^{m'}$. This follows
-from the trace formula and the compactly supported Betti number
-bound~\cite[Corollary~1.1.4]{WZ} for the common zero set
-over the algebraic closure with $\ell$ invertible, independently
-of the number of equations. A system with no variables contributes a constant zero
-or one.
+For a closed subscheme $Z\subseteq\mathbb A^m_{\F_q}$ defined by
+polynomials of degree at most $D$, with $m,D\ge1$, the trace formula
+writes
+\[
+ |Z(\F_{q^n})|=\sum_{\alpha=1}^{L}\epsilon_\alpha z_\alpha^n,
+ \qquad \epsilon_\alpha\in\{1,-1\},\qquad
+ L\le 3(24D+12)^m.
+\]
+Repeated eigenvalues are counted with their algebraic multiplicities.
+Indeed, Wan--Zhang~\cite[Corollary~1.1.4, p.~3]{WZ} bound the sum
+of the compactly supported Betti numbers of
+$Z_{\overline{\F_q}}$ by this quantity, for any
+$\ell\ne\operatorname{char}\F_q$. The bound is independent of the
+number of defining equations and of the field. Nilpotents do not
+affect either the rational points or these cohomology groups. The
+reduction to at most $m+1$ equations in their proof is made over the
+algebraic closure. We do not replace our equations over the finite
+base field. A system with no variables contributes the constant
+zero or one.
 
 Write $h_0=u+v+1$ using the two ambient affine dimensions. For
 the Frobenius norm put
@@ -300,20 +327,30 @@ of $D_{j+1}(n)$.
 To remove the dependence on $j$ and the field, expand the two
 walks in the square defining $D_j(n)$, with shared endpoints.
 Each step has a bounded list of systems with bounded integer
-coefficients, using new variables at that step. Both the number of
-variables and the number of equations are $O(j)$. Degrees remain
-bounded independently of $j$ because adjacent steps use shared
-variables without polynomial substitution. The Betti bound therefore
-expresses $D_j(n)$ as a signed sum of powers of length at most
-$C_0^j$ for $j\ge1$, with $C_0$ uniform in the factors. Normalisation
-merely rescales the bases.
+coefficients, using new variables at that step. There are constants $A,K\ge1$, independent of
+$j$ and of the retained finite-field factor, such that the expanded
+pair of length-$j$ walks has total absolute coefficient sum at most
+$A^j$. Each resulting closed system has at most $Kj$ variables and
+degree at most a fixed $D$. Equalities between adjacent vertices
+identify variables, so successive steps do not increase the degree.
+Consequently its exponential-sum length is at most
+$3(24D+12)^{Kj}$, and the sum of these lengths, weighted by absolute
+coefficients, is at most $C_0^j$ after enlarging $C_0$.
+We apply the Betti bound to these original closed systems.
+The stratification used in~\eqref{eq:gap} need not satisfy any
+estimate uniform in $j$. Normalising by a power of $Q$ simply
+rescales each base.
 
-Combine equal nonzero bases. Each surviving base has modulus at most
-one. Indeed if there are $k>0$ bases then $k$ consecutive shifts
-recover the individual terms by an invertible Vandermonde matrix,
-and the sequence is bounded. Grouping terms cannot increase the sum
-of absolute coefficients, so the triangle inequality gives
-$D_j(n)\le C_0^j$, also when no base survives.
+Combine equal bases and discard zero bases. Write the bounded sequence as
+$D_j(n)=\sum_{r=1}^k a_r\lambda_r^n$, where the $\lambda_r$ are
+distinct and nonzero and $a_r\ne0$. For each $n$, the $k$
+equalities bounding $D_j(n),\ldots,D_j(n+k-1)$ and the invertibility
+of $(\lambda_r^t)_{0\le t<k,\,1\le r\le k}$ bound every
+$a_r\lambda_r^n$. Thus $|\lambda_r|\le1$. This deduction is made
+for fixed $j$ and fixed base field. The inverse matrix need not have
+a uniform norm. Grouping bases cannot increase the total absolute
+coefficient sum, which remains at most $C_0^j$. Therefore
+$0\le D_j(n)\le C_0^j$ for every $n$.
 
 Finally take $n=1$. Symmetry gives
 \[

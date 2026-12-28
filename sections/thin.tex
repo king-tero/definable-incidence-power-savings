@@ -6,6 +6,9 @@ to zero. It does not determine which geometric grids have legitimate
 rational labels. We keep these two issues separate. This section transfers
 the geometric arguments of \cite{Definable} to the sparse setting and
 selects the lists of solutions that will be used subsequently.
+Appendix~\ref{app:thin-transfer} details the transfer of the
+certificate and proper-cut arguments and proves the rational-link
+estimate used in the projective case.
 
 Throughout this section, $s\ge4$, $0<a\le1$, and
 \begin{equation}\label{thin:density}
@@ -330,8 +333,8 @@ still satisfy $\sum_p d_p\gg aq^sQ$.
 For the finitely many generic conditions used in each construction,
 let $E_j(p)$ count the exceptional ordered $j$-tuples of full
 neighbours on row $p$. Include all required reorderings and derived
-identities in these conditions. The full-incidence exceptional-star
-bounds give
+identities in these conditions. The dimension calculation of
+Appendix~\ref{app:thin-exceptions} gives
 \begin{equation}\label{thin:collision-errors}
              \sum_p E_j(p)\ll q^{s-1}Q^j\qquad(1\le j\le4).
 \end{equation}
@@ -377,11 +380,14 @@ most $3s$ is at least
 \end{equation}
 We retain this lower bound even when it is negative.
 
-In the projective case use the descended lines and planes of
-\cite[Sections~16.4 and~17.3]{Definable}. A linked pair means a pair
-whose line has a third rational point. Outside the $E_1(p)$ exceptional
-full neighbours, every endpoint has $\gg Q$ links in the full row.
-Linkage is transitive on good triples. Include in $E_2(p)$ failures
+In the projective cases of~\cite[Sections~16.4 and~17.3]{Definable},
+call a pair linked if its line has a third rational point.
+By Appendix~\ref{app:thin-links}, outside the $E_1(p)$ exceptional
+full neighbours, each endpoint has $\gg Q$ links in the full row.
+For the higher-dimensional case we use the natural projective
+action of the simple socle, as in~\cite[Section~19.1]{Definable}.
+Appendix~\ref{app:thin-exceptions} proves transitivity of linkage
+on good triples. Include in $E_2(p)$ failures
 of the following two geometric conditions. Every point of the
 descended line is incident with the row, and any two of its points
 determine that same line. Frobenius can permute the points on a
