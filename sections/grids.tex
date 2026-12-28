@@ -1,0 +1,239 @@
+\section{Choosing the grids}\label{sec:grids}
+
+By Proposition~\ref{thin:geometry} we may work with the full
+legitimate incidence $\Gamma$ on label sets
+$\widetilde P\subset L_P(\F_q)$ and $\widetilde X\subset L_X(\F_q)$.
+Here $L_P,L_X$ are the algebraic label varieties finite over $P,X$
+on our opens. We orient the two supports of the proposition so
+that $\lambda\le\mu$. This is why the theorem allows either
+orientation of a biclique.
+
+We always take the same number of columns, even when asking for
+a smaller biclique. Write
+\begin{equation}\label{eq:grid}
+    T=2s-4,\qquad r=s-1,\qquad m=T-r=s-3,\qquad N=s^2 .
+\end{equation}
+A grid consists of $s$ ordered distinct rows and $T$ ordered
+distinct common columns. Only the first $t$ columns will have to
+belong to the chosen subset. Once the rows are fixed, all remaining
+choices on our opens have bounded multiplicity. Thus the extra
+columns cost no power of $q$. They give us more freedom to split
+the grid, a point that will matter in dimension six.
+
+\subsection{Ordered solution components}
+
+Over the finite \'etale open of $P^s$ take the cover of ordered
+$T$-lists of distinct common columns. Its geometric components
+correspond to orbits on ordered lists for the common-column group
+$G_X$ of degree $D_X$. Every such component has dimension $N$.
+We select components by the following conditions on the list
+over a geometric generic row tuple.
+\begin{enumerate}
+\item For $s=4$ take the selected lists of
+Section~\ref{thin:section}, including affine independence in the
+binary affine actions.
+\item For $s\ge5$ in the natural alternating and symmetric actions
+take all lists. There is only one orbit, since $T\le D_X-2$.
+\item For the remaining actions use the following table.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$s$ & $G_X$ & condition on the $T$ entries\\
+\midrule
+$5$ & $M_{12}$ & the six points do not form a hexad\\
+$5$ & $M_{23}$ & no five lie in a heptad\\
+$5$ & $M_{24}$ & none imposed\\
+$6$ & $M_{24}$ & no seven lie in an octad\\
+\bottomrule
+\end{tabular}
+\end{center}
+The blocks in question belong to the Witt designs
+$5$-$(12,6,1)$, $4$-$(23,7,1)$ and $5$-$(24,8,1)$, respectively.
+We use the standard permutation models of
+\cite[Sections~6, 7 and~9]{Cuypers} and
+\cite[Sections~23--24]{Definable}. In particular, a heptad is
+obtained by deleting the fixed letter of $M_{23}$ from an octad
+containing it.
+
+For $M_{23}$ choose four points and then a fifth outside their
+unique heptad. Each of the five four-subsets of this set rules
+out at most three external letters as the sixth. As $15<18$,
+a choice remains. For $M_{24}$ in dimension six first choose
+six points not contained in an octad, by taking the sixth
+outside the octad of the first five. Each of their six five-subsets
+forbids at most $\binom32$ external pairs, out of $\binom{18}2$
+available. Any other pair gives a selected eight-set.
+These are existence arguments on the underlying letters. We
+make no assumption of transitivity on the ordered lists satisfying
+a condition in the table.
+
+The selection is arithmetically invariant. In dimension four this
+follows as in Section~\ref{thin:section} and
+\cite[Proposition~27.3]{Definable}. In the table the arithmetic
+permutations normalise $G_X$, which is self-normalising in each
+of these actions. Keep only geometric components defined over $F$.
+Indeed, after spreading the disjoint decomposition on the finite
+\'etale open and the permutation by Frobenius, a component moved by
+Frobenius contributes no rational points.
+
+\subsection{General sublists}
+
+In either orientation every list of $r$ distinct solutions is
+independent and the group is transitive on such lists, by
+Proposition~\ref{thin:geometry} and the actions there.
+We need one more criterion when $G_X=M_{23}$ at $s=5$ or
+$G_X=M_{24}$ at $s=6$. An $s$-list outside every block of the
+respective design is independent. In fact, the pointwise stabiliser
+of $r$ entries has orbits of sizes $3$ and $16$ on the others,
+the former completing their unique block. The closure of the
+$r$ entries among the solutions has size $h$ with
+\[
+                          h-r+1\mid D_X-r+1=20.
+\]
+As in Lemma~\ref{thin:quad}, one obtains the divisibility by
+fixing $r-1$ entries and partitioning the remaining letters by
+closure. The closure is proper and cannot include just the
+sixteen-point orbit in addition to its $r$ entries, since
+$17\nmid20$. Hence every point outside the block gives an
+independent extension. We do not need the converse.
+
+In particular any $j\le r$ positions are jointly general in $X^j$.
+Write $P_Y$ for the common row variety of $j$ such columns $Y$.
+It is geometrically integral of dimension $s-j$ on the relevant
+open. The projection of a selected grid to $Y$ and its $s$ rows
+is dominant on the family of products $P_Y^s$. Indeed it is
+generically finite onto its image, and
+\[
+                        js+s(s-j)=N .
+\]
+The family over general $Y$ has integral generic fibre, so there is
+only one component dominating the $Y$-space. We can also read this
+projection as forgetting entries of a finite \'etale list cover on
+the row open.
+
+We will use smoothness here even in small characteristic. For
+each $Y$, extend its letters among the full solution set to an
+independent $s$-list. At a geometric generic grid the opposite
+common-solution map for that list is \'etale. The relative cotangent space is the quotient of the row
+cotangent space by the incidence differentials. Since the quotient
+is zero, these $s$ differentials are independent.
+The $j$ differentials from $Y$ have rank $j$, so the family of
+common rows is smooth there by the Jacobian criterion. In particular,
+any $r$ columns cut out a smooth integral curve on suitable opens.
+
+\subsection{Rational grids in a cell pair}
+
+On each selected component we can impose finitely many fixed dense
+open conditions, including those of the next two sections for all
+choices of positions. The closure of the image in $P^s$ of each
+discarded locus has dimension at most $N-1$. We may therefore
+require the row tuple to avoid all these images at once.
+
+Let $\Omega$ consist of all rational grids on the retained opens
+with one row label and one column label at each vertex, all $sT$
+edges legitimate, and original projections distinct within each part.
+In particular, the same column label has to work for every row.
+No vertex weights or edge deletions are imposed. This set is definable
+and has size $O(q^N)$ by bounded multiplicity over the row product.
+
+\begin{proposition}\label{grids:rich}
+Fix along the ultrafilter a pair of bounded-complexity definable
+subsets of $\widetilde P,\widetilde X$ supporting $\gg q^{2s-1}$
+edges of $\Gamma$. The pair contains $\gg q^N$ grids of $\Omega$,
+with the implied constant allowed to depend on the pair.
+\end{proposition}
+
+\begin{proof}
+We explain the application of the marked-cover argument of
+\cite[Sections~25--28]{Definable}. We use it for the \emph{full}
+legitimate relation restricted to the indicated label sets, with
+no common-neighbour condition on this restriction. We already
+have the geometric model and actions by Proposition~\ref{thin:geometry}.
+
+The certificate construction at the end of
+\cite[Section~5, including Proposition~5.1]{Definable} applies
+at this full scale. To be precise, stratify the ambient algebraic
+row-label variety $L_P$ equivariantly and choose a geometrically
+integral $s$-dimensional stratum carrying $\gg q^{2s-1}$ restricted
+edges. Lower-dimensional strata cannot suffice by the degree bound.
+The separable part of its generically finite map to $P$ gives a
+geometrically integral finite \'etale row cover on opens. The
+remaining radicial part recovers the row label uniquely on rational
+points. The stratum need not be contained in the chosen definable
+subset. Membership of \emph{both} labels in their subsets is
+certified, along with legitimacy, by the top-dimensional edge
+certificate for the restricted relation. Its geometrically integral
+source maps generically finitely to the incidence pulled back to the
+row cover and maps to $L_X$ with a single geometrically integral
+image closure of dimension $s$. These are the inputs used in the
+marked-cover argument. In particular we have not invoked the
+thinner-graph hypothesis of the cited proposition at density $a$.
+
+A mark over a common column records one column label with
+compatible certificates at all $s$ rows. Lemma~\ref{grids:marks}
+below realises the selected list on $\gg q^N$ rational row-label
+tuples. The exceptional row images already excluded cost
+$O(q^{N-1})$ tuples by bounded label multiplicity. We can impose
+distinct original row projections on this open. Distinct columns
+incident to a fixed row label have distinct original projections
+by local injectivity.
+\end{proof}
+
+\begin{lemma}[Simultaneous marks on a selected list]\label{grids:marks}
+For the restricted row cover and certificates just constructed,
+some representative of the Frobenius coset of the marked cover
+fixes one mark above each entry of a selected $T$-list.
+The ordered list lies on a Frobenius-fixed component carrying
+$\gg q^N$ rational row-label tuples with all these marks realised.
+\end{lemma}
+
+\begin{proof}
+We choose the blocks before passing to rational points.
+\begin{itemize}
+\item In dimension four use~\cite[Proposition~27.3]{Definable}.
+For the alternating and symmetric actions in higher dimensions
+use~\cite[Corollary~27.2]{Definable}, which supplies at least
+$D_X-2\ge T$ marked columns.
+\item For $M_{23}$ and $M_{24}$ in the table, the adjusted block
+permutation in~\cite[Proposition~27.1]{Definable} is the identity.
+The simultaneous correction of~\cite[Theorem~21.1]{Definable}
+works on any six positions and, for $M_{24}$, on any eight-set
+which is not an octad. Use the sets chosen above.
+\item For $M_{12}$ the adjusted block permutation is again the
+identity. Here the cited theorem gives some six-set. In its
+proof~\cite[Section~24]{Definable}, four letters are fixed and
+$g$ is a nonidentity element of the derived group of their
+pointwise stabiliser. Its action on the other eight is fixed-point
+free. Choose a fifth letter $x$. Among the seven remaining
+letters avoid both $g(x)$ and the unique hexad completion of the
+first five. This gives a nonhexad moved by $g$. The support
+argument of that proof applies unchanged. A nonzero annihilating
+character supported there would need all six letters, since
+\cite[Section~23]{Definable} excludes smaller supports. Subtracting
+its translate by the lift of $g$ normalised at the four fixed
+letters gives a nonzero annihilating character supported on at
+most four letters, a contradiction.
+\end{itemize}
+
+In the Mathieu cases in the table the underlying geometric group
+does not change after the row-cover pullback, by
+\cite[Lemma~25.1]{Definable}. In the other cases the selected
+lists on the row cover also project to selected lists over $P^s$,
+as in~\cite[Proposition~27.3]{Definable} or by uniqueness.
+Lift the corrections as in the proof of
+\cite[Corollary~27.2]{Definable}. Apply \cite[Lemma~28.1]{Definable} directly
+to the $T$ fixed marks just obtained. In the Mathieu cases of the
+table we need a longer selected list than the $s$-list in the
+statement of \cite[Theorem~28.2]{Definable}. As in its proof,
+the simultaneous sheet maps from a single twist recover one label
+per column by radicial recovery. The projection of the twist to
+the ordered solution cover lies on a Frobenius-fixed component.
+This realises the whole list on $\gg q^N$ rational row-label tuples.
+\end{proof}
+
+The proposition gives a positive count on the union of the selected
+components. To reach arbitrary subsets we will need estimates on
+\emph{each} of them. The geometry will always concern the underlying
+component. The finite labels will enter only when counting rational
+points.

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using these results."
+type: software
+title: "Zarankiewicz bounds on arbitrary vertex subsets of definable graphs over finite fields"
+authors:
+  - family-names: "Quintero"
+    given-names: "Bernardo"
+    orcid: "https://orcid.org/0009-0001-4667-150X"
+version: "2026-12-28"
+date-released: 2026-12-28
+license: Apache-2.0
+repository-code: "https://github.com/king-tero/definable-incidence-power-savings"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Quintero"
+      given-names: "Bernardo"
+      orcid: "https://orcid.org/0009-0001-4667-150X"
+  title: "Zarankiewicz bounds on arbitrary vertex subsets of definable graphs over finite fields"
+  url: "https://github.com/king-tero/definable-incidence-power-savings"
+  year: 2026
+  month: 12

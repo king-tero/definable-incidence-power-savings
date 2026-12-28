@@ -1,0 +1,37 @@
+{
+  "centred": {
+    "scaled_masses": [
+      16384,
+      16384,
+      0,
+      16384,
+      16384,
+      16384,
+      0,
+      16384,
+      16384,
+      16384,
+      0,
+      16384,
+      16384,
+      16384,
+      0,
+      16384
+    ],
+    "tested_pairs": 256
+  },
+  "rectangles": {
+    "1": {
+      "positive_sharp_examples": 1174,
+      "row_multisets": 15504
+    },
+    "2": {
+      "positive_sharp_examples": 110,
+      "row_multisets": 15504
+    },
+    "3": {
+      "positive_sharp_examples": 55,
+      "row_multisets": 15504
+    }
+  }
+}

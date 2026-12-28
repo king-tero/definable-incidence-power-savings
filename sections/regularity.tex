@@ -1,0 +1,329 @@
+\section{Proof of the walk estimate}\label{sec:sqrt}
+
+For dense graphs Alswek~\cite[Theorem~1]{Alswek} obtains a
+square-root saving by passing to extension fields and counting
+long walks. We use the argument of~\cite[Sections~3--6]{Alswek}
+with two changes. First, the fixed power in~\eqref{eq:walk} will
+give a small trace at a possibly much higher moment than the
+fourth. We need bounds for the individual unsigned terms of this
+trace. Second, Alswek uses univariate root tests and a rounding
+argument to transfer cancellation to suitable extension degrees.
+We use finite covers and a Galois stratification over the ultraproduct.
+Neither argument requires a first-order predicate to keep its meaning
+under field extension.
+
+\subsection{Finding the cells}
+
+Use the notation of Theorem~\ref{thm:walk}. Empty sets give a
+vacuous assertion, and bounded field orders are covered by the
+degree bounds with adjusted constants. Suppose the theorem fails uniformly.
+For each positive integer $i$ choose an instance where \emph{every}
+partition with at most $i$ cells, defining complexities at most $i$,
+omitted set of size at most $iq^{d-1}$ and cell sizes between
+$q^d/i$ and $iq^d$ has centred norm greater than $iq^{-1/2}$.
+Here the complexity bound includes the omitted set. Necessarily
+$q\to\infty$. Work in a nonprincipal ultraproduct $F$ of this
+sequence. Any partition constructed below with fixed bounds will
+meet all these allowances on a set in the ultrafilter.
+
+In counting norms set $T=q^{-b/2}E$. Rescaling the two Hilbert
+spaces in~\eqref{eq:operator} gives exactly this matrix, with
+$H=T^*T$. The entries of $q^{lb}H^l$ count walks in a fixed
+definable family. A multiplicity can be implemented by a bounded
+extra index, encoded by a tuple of zeros and ones in any characteristic.
+By~\eqref{eq:walk} the counts are $O(q^{lb-d})$.
+If $lb<d$, they vanish for large $q$, so $T=0$. Otherwise uniform
+definable counting gives
+\[
+            H^l(u,u')=q^{-d}\kappa(u,u')+O(q^{-d-1/2}),
+\]
+where $\kappa$ takes boundedly many bounded rational values with
+definable level sets. This also covers $lb=d$, by testing the
+bounded integer counts exactly.
+
+For each level relation on $U\times U$, apply
+\cite[Corollary~1.3]{PS}. Over every sufficiently large finite
+field this gives bounded definable partitions of both copies
+of $U$. On any pair $V,W$ of their cells, subtracting the actual
+density on $V\times W$ leaves a kernel whose sum on every
+subrectangle is $O(q^{-1/4}|V||W|)$. Take a common refinement of
+all these partitions on the same set $U$. Remove cells of size $O(q^{d-1})$.
+By definable counting the remaining cells $C_1,\ldots,C_c$
+have sizes $\asymp q^d$. Write $U_*$ for their union. When it is
+empty there is nothing to prove.
+
+For a unit vector $f$ in counting norm supported on $U_*$ and
+centred on all the cells, we have
+\begin{equation}\label{eq:small}
+                 \langle f,H^lf\rangle=o(1)
+\end{equation}
+uniformly in $f$. Indeed, from each level indicator subtract
+the cell-pair averages for its \emph{own} partitions. The averages
+give zero against $f\otimes\overline f$ by refinement. The remaining
+bounded kernel has discrepancy $O(q^{2d-1/4})$ on arbitrary
+rectangles by the cited corollary. To test it against $f$, truncate
+at $R q^{-d/2}$ with $R>1$. Each discarded tail has $\ell^1$ norm
+at most $q^{d/2}/R$, while $\|f\|_1\ll q^{d/2}$. After scaling
+by $q^{-d}$ the terms involving a tail cost $O(1/R)$. Integrating
+level sets of the real and imaginary parts of the truncated vector
+bounds the remaining term by $O(R^2q^{-1/4})$. The pointwise
+counting error contributes $O(q^{-1/2})$. Letting $R$ grow slowly
+proves~\eqref{eq:small}.
+
+Write $T_*$ for the restriction to the columns in $U_*$,
+$H_*=T_*^*T_*$ and $P$ for the orthogonal projection off the
+cell constants on $U_*$. By the spectral theorem and convexity,
+\[
+              \|Tf\|_2^{2l}\le\langle f,H^lf\rangle
+\]
+for the unit vectors above. Thus $\|T_*P\|=o(1)$. This step uses
+zero extension to the original matrix $H$. We have not compared
+signed quadratic forms by an entrywise inequality.
+
+\subsection{The cost of signs}
+
+Put $S=P H_* P$. Adding the cell average $I-P$ to the identity
+gives $J=I+(I-P)$, which dominates $P$ in absolute value entry by
+entry. The matrix $I-P$ has row and column sums one and entries
+$O(q^{-d})$.
+For any fixed $k\ge l$,
+\begin{equation}\label{eq:absolute}
+                    \operatorname{tr}((J H_* J)^k)=O_k(1).
+\end{equation}
+To see this, expand each $J$ as the sum of the identity and the
+averaging matrix. Every word containing an averaging factor has
+entries $O_k(q^{-d})$ by the bounded row and column sums of the
+other factors. The one remaining word $H_*^k$ has the same bound
+by~\eqref{eq:walk}, since its walks form a subset of the original
+walks. Summing the diagonal proves~\eqref{eq:absolute}.
+
+In particular $|S|\le J H_* J$ entrywise, whence
+$\operatorname{tr}(S^l)\le\operatorname{tr}((J H_* J)^l)=O(1)$.
+Fix $p=l+1$. Positivity of $S$ now gives
+\begin{equation}\label{eq:signed}
+     0\le\operatorname{tr}(S^p)
+                \le\|T_*P\|^2\operatorname{tr}(S^{p-1})=o(1).
+\end{equation}
+The distinction between the last two displays is essential.
+The second gives cancellation, while the first bounds the terms
+before cancellation.
+
+
+\subsection{Clearing the cell sizes}
+
+We can fix the number $c$ and all formulas along our ultraproduct.
+Let $n_i=|C_i|$, $\Lambda=\prod_i n_i\asymp q^{cd}$ and let $E_*$
+be the unnormalised matrix on $U_*$. We have
+\begin{equation}\label{eq:clear}
+   \Lambda P=\Lambda I-
+        \sum_{i=1}^c \left(\prod_{j\ne i} n_j\right)
+                               1_{C_i}1_{C_i}^{\mathsf T}.
+\end{equation}
+Thus the entries of $\Lambda E_* P$ use only sums, products
+and differences of definable indicators and counts. Extend the
+matrix by zero to the ambient affine spaces of dimensions $u,v$.
+In doing this, the diagonal $I$ on the right of~\eqref{eq:clear}
+is the indicator of equality \emph{on $U_*$}.
+
+We spell out how to make a matrix on each extension field. Apply
+\cite[Lemma~3.1]{Definable} to every indicator used here, including
+the positive level sets of the multiplicity. Each set is the image
+on rational points of finitely many finite covers of locally closed
+pieces. Both the membership test and the common bound on the number
+of witnesses transfer by \L o\'s's theorem, simultaneously for all inputs.
+Partition the sources into affine pieces and use equations for the
+graphs of the maps, introducing an inverse variable for a principal
+open. All systems now have bounded numbers of variables and bounded
+degrees. These bounds need only be fixed on a set of factors in the ultrafilter. This suffices to contradict
+an unbounded ratio along that sequence. On the base field the witness count $z$ for any indicator
+vanishes off its set and lies between $1$ and a common fixed integer
+$e_0$ on it. The integer polynomial
+\[
+                    e_0!-\prod_{i=1}^{e_0}(i-z)
+\]
+is $e_0!$ times the indicator there. It has zero constant term.
+The counts and the polynomial are evaluated in characteristic zero.
+
+Use these polynomials, clearing the fixed factorial denominators by
+a common power $c_0$ of $e_0!$. On $\F_Q$, $Q=q^n$, evaluate the resulting
+integer expressions with the same systems, and denote the resulting
+matrix by $B_n$. Products of counts use independent witnesses.
+Only the identity
+\[
+                         B_1=c_0\Lambda E_* P
+\]
+at degree one is required. In particular we never divide by cell
+counts on extension fields.
+
+Set $\beta=b+2cd$. For
+\[
+                  C_n=\operatorname{tr}((B_n^{\mathsf T}B_n)^p)
+\]
+we claim that $C_1=o(q^{\beta p})$ and that, when we expand
+$C_n$ as a fixed integer combination of counts of affine systems,
+each count at $n=1$ is separately $O(q^{\beta p})$.
+The first assertion follows from~\eqref{eq:signed}. For the second,
+each monomial replacing an indicator still requires at least one
+witness, so on the base field its absolute contribution is bounded
+by a constant times that indicator. After division by $\Lambda$
+each term coming from~\eqref{eq:clear} is bounded by the corresponding
+identity or cell-averaging term, up to a fixed factor. Hence each
+expanded count, divided by $q^{bp}\Lambda^{2p}$, is bounded by a
+constant times~\eqref{eq:absolute} with $k=p$. This proves both
+claims without using cancellation to estimate an individual count.
+
+\subsection{Transfer to the extension tower}
+
+Stratify each of these finitely many systems over $\overline F$
+into disjoint geometrically integral locally closed pieces permuted
+by Galois. For instance, remove the intersections and singular loci
+of the irreducible components of the reduction and repeat on the
+complement. All strata are defined over one finite extension $F_h/F$.
+Use the generator of its Galois group induced by the $q$-power maps
+in the factors, as in~\cite[Section~3.1]{Definable}. The strata
+specialise over $\F_{q^h}$ on a set in the ultrafilter. They still
+partition all geometric points, by transfer over algebraically
+closed fields. Frobenius permutes them as before, since raising a
+point to the $q$th power carries its equations to their coefficient
+conjugates. Each fixed piece descends to $F$ by Galois descent on
+its closure and boundary. Its specialisation over $\F_q$ remains
+geometrically integral of the same dimension and agrees with the
+corresponding stratum over $\overline{\F_q}$.
+A moved piece contains no rational point, by disjointness.
+
+For each system the separate bound just proved rules out any
+fixed piece of dimension greater than $\beta p$, by Lang--Weil.
+If $a_\nu$ counts the fixed strata of dimension $\beta p$ for
+system $\nu$ and $c_\nu$ is its integer coefficient, then
+\[
+             \sum_\nu c_\nu a_\nu
+                  = q^{-\beta p} C_1+O(q^{-1/2})=o(1).
+\]
+The left side is constant on the set of factors retained, so it
+is zero. Fix any one such base field. For $(n,h)=1$ exactly the
+same strata are fixed by the $n$th power of Frobenius. Their
+leading terms still cancel and Lang--Weil gives
+$C_n=o(Q^{\beta p})$ as $n\to\infty$ through those degrees.
+We do not need uniformity in the base field for this limit.
+
+For each prime $p_0\mid h$ choose an irreducible polynomial of
+degree $p_0$ over the base field. Its number of roots in $\F_Q$
+is $p_0\,1_{p_0\mid n}$. Thus
+\[
+         G_n=\prod_{p_0\mid h,\ p_0\text{ prime}}
+                        (p_0-p_0\,1_{p_0\mid n})
+\]
+is an integer combination of polynomial counts of bounded
+complexity. It vanishes on the excluded degrees and $G_1\ge1$.
+The real symmetric matrices
+\[
+        M_n=G_n\begin{pmatrix}0&B_n\\ B_n^{\mathsf T}&0\end{pmatrix},
+             \qquad X_n=Q^{-\beta/2} M_n
+\]
+therefore satisfy
+\begin{equation}\label{eq:tower}
+        \operatorname{tr}(X_n^{2p})=2G_n^{2p}Q^{-\beta p}C_n
+                    \longrightarrow0\qquad(n\to\infty)
+\end{equation}
+over all extension degrees. All normalising powers in this trace
+are integral, even when $\beta$ is odd.
+
+
+\subsection{Long walks}
+
+We give the argument of~\cite[Section~6]{Alswek}, recalling its
+two arithmetic inputs~\cite[Section~3, Facts A and B]{Alswek}.
+We first fix the base field. For an integer combination $g_n(x)$
+of counts of fibres of fixed polynomial systems over $\F_q$, and
+any integer $w$, one has
+\begin{equation}\label{eq:gap}
+      \sum_x |g_n(x)|^2=o(Q^{w+1})
+            \quad\Longrightarrow\quad
+      \sum_x |g_n(x)|^2=O(Q^w).
+\end{equation}
+Here $x$ runs through the $\F_Q$-points of an affine space or a
+fixed finite disjoint union of such spaces.
+
+To recall why this applies to signed counts, take a prime
+$\ell\ne\charac\F_q$ and an embedding of $\overline{\mathbb Q}_\ell$
+into $\mathbb C$. For each projection $\pi$ to $x$, base change
+for compactly supported cohomology and the Grothendieck trace
+formula~\cite[(1.12.1)]{DeligneI} express the fibre count by the
+alternating sum of traces on the stalks of
+$R^i\pi_!\overline{\mathbb Q}_\ell$. Constructibility, mixedness
+and the weight filtration~\cite[Theorems~3.3.1 and~3.4.1(ii)]{DeligneII}
+give a finite stratification into smooth connected locally closed
+strata on which $g_n$ is a virtual sum of traces of pure lisse
+sheaves of integral weights. Trace is additive on a filtration.
+On a stratum of dimension $d_0$ write the virtual trace as the
+difference of two sums, repeating terms for integer coefficients.
+This is precisely the input to \cite[Theorem~3.5]{Xu}, which allows
+cancellation even within a weight. Take threshold $w-d_0$ and the
+second moment. Either $|g_n(x)|\le C Q^{(w-d_0)/2}$ at every point
+over every extension, where $C$ is the sum of the ranks on both
+sides, or the sum of squares on the stratum divided by
+$Q^{w+1}$ has limsup at least one. The hypothesis excludes the
+second alternative by nonnegativity. Summing the first bound over
+$O(Q^{d_0})$ points on each stratum proves~\eqref{eq:gap}.
+
+The other input is a uniform bound for the length of an exponential
+sum. For the zero set of polynomials of degrees at most $D\ge1$ in
+$m'\ge1$ affine variables the point count over $\F_Q$ is a sum of
+terms $\pm z^n$ of length at most $3(24D+12)^{m'}$. This follows
+from the trace formula and the compactly supported Betti number
+bound~\cite[Corollary~1.1.4]{WZ} for the common zero set
+over the algebraic closure with $\ell$ invertible, independently
+of the number of equations. A system with no variables contributes a constant zero
+or one.
+
+Write $h_0=u+v+1$ using the two ambient affine dimensions. For
+the Frobenius norm put
+\[
+       D_j(n)=Q^{j-h_0}\|X_n^j\|_{\mathrm F}^2
+             =Q^{-h_0-(\beta-1)j}\|M_n^j\|_{\mathrm F}^2 .
+\]
+Since $Q^u+Q^v\le Q^{h_0}$ we have $D_0(n)\le1$. For each fixed
+$j$, boundedness of $D_j(n)$ as $n$ varies implies
+\[
+        Q^{-1}D_{j+1}(n)
+         \le \|X_n\|_{\mathrm{op}}^2 D_j(n)
+         \le \operatorname{tr}(X_n^{2p})^{1/p}D_j(n)=o(1)
+\]
+by~\eqref{eq:tower}. Each entry of $M_n^{j+1}$ is an integer
+combination of polynomial fibre counts, obtained by summing a
+walk with fixed endpoints over its internal vertices and witnesses.
+Sum over the two endpoint blocks, diagonal for even $j+1$ and
+off-diagonal for odd $j+1$. Thus~\eqref{eq:gap} with
+$w=h_0+(\beta-1)(j+1)$ proves boundedness
+of $D_{j+1}(n)$.
+
+To remove the dependence on $j$ and the field, expand the two
+walks in the square defining $D_j(n)$, with shared endpoints.
+Each step has a bounded list of systems with bounded integer
+coefficients, using new variables at that step. Both the number of
+variables and the number of equations are $O(j)$. Degrees remain
+bounded independently of $j$ because adjacent steps use shared
+variables without polynomial substitution. The Betti bound therefore
+expresses $D_j(n)$ as a signed sum of powers of length at most
+$C_0^j$ for $j\ge1$, with $C_0$ uniform in the factors. Normalisation
+merely rescales the bases.
+
+Combine equal nonzero bases. Each surviving base has modulus at most
+one. Indeed if there are $k>0$ bases then $k$ consecutive shifts
+recover the individual terms by an invertible Vandermonde matrix,
+and the sequence is bounded. Grouping terms cannot increase the sum
+of absolute coefficients, so the triangle inequality gives
+$D_j(n)\le C_0^j$, also when no base survives.
+
+Finally take $n=1$. Symmetry gives
+\[
+       (q\|X_1\|_{\mathrm{op}}^2)^j
+         \le q^j\|X_1^j\|_{\mathrm F}^2
+         = q^{h_0} D_j(1)\le q^{h_0} C_0^j .
+\]
+Take $j$th roots and let $j\to\infty$ with the factor fixed.
+Since $\|X_1\|_{\mathrm{op}}=G_1 c_0\Lambda q^{-cd}\|T_*P\|$
+and $G_1 c_0\Lambda q^{-cd}\gg1$, we obtain~\eqref{eq:mixing}
+uniformly on a set in the ultrafilter. This contradicts the
+choice of the sequence and proves Theorem~\ref{thm:walk}.
+\hfill$\square$

@@ -1,0 +1,298 @@
+\section{Moving a star along curves}\label{sec:motion}
+
+Our goal is to apply Proposition~\ref{prop:paths} to $G$ with
+bases $A$ and $B'$. Fixing $(z,R)$ leaves a curve. One such curve
+has little freedom in $A$, but we can start again with a different
+choice of $(z,R)$ at each step. We will show that the directions
+of the curves through a general star span its tangent space.
+This will prove dominance for walks of length $d=\dim A$,
+measuring length in steps from star to star.
+
+\subsection{Exchanging one anchor}
+
+Work at a geometric generic row tuple, with a particular ordered
+$T$-list on $G$. We will have to test one column at a time,
+occasionally holding another column fixed in the other part of the
+split. We say that a split $(Y,R)$ \emph{allows exchanges} if for
+each $x\in R$ some element of $G_X$ fixes $Y$ pointwise and takes
+$R$, as a set, to
+\[
+                   (R\setminus\{x\})\cup\{x'\},
+        \qquad x'\notin R,\qquad R\cup\{x'\}\ \text{independent}.
+\]
+The other anchors may be permuted. We always apply the group
+element to the entire ordered list. This keeps us on the same
+ordered component, without assuming that arbitrary permutations
+of the positions do so.
+
+\begin{lemma}\label{lem:exchange}
+Given distinct column positions $i,j$, one can choose a split
+allowing exchanges with $i$ in $Y$ and $j$ in $R$.
+\end{lemma}
+
+\begin{proof}
+For a natural alternating or symmetric action, fix all the
+entries except the anchor to be moved. There are at least three
+letters left since $T\le D_X-2$. Every distinct $s$-list is
+independent. Thus every split works.
+
+Suppose $s=4$, so $Y$ consists of the tested entry alone. Fix
+the other three letters of the list when moving $x$. By the
+residual orbits in~\eqref{thin:orbits} the orbit of $x$ has at
+least three members. By Lemma~\ref{thin:quad} a different member
+works unless the closure of $R$ is a six-point block in degree
+twenty-two. In that case the orbit of $x$ has size sixteen by
+independence of the selected list, so it contains a point outside
+that block.
+
+For $M_{12}$ with $s=5$ fix the ordered pair $Y$ and cycle
+the three other anchors. Sharp five-transitivity gives a unique
+element with these images, of order three. It fixes the sixth
+point completing those five letters to a hexad. It has exactly
+three fixed points, since their number is divisible by three and
+a nonidentity element cannot fix five. Thus it moves $x$, which
+is not the hexad completion. Five-transitivity gives independence.
+Again every split works.
+
+\paragraph{The Witt plane.}
+For the remaining cases we use a description that explains the
+specific restrictions on the selected lists. Fix three letters
+of $M_{24}$ individually. The stabiliser acts on the other
+twenty-one as $\PSL_3(4)$ on $\PP^2(\F_4)$. An octad meeting the
+three letters in just one has its other seven points in a
+Baer subplane, a copy of $\PP^2(\F_2)$. An octad disjoint from
+the three letters is the symmetric difference of two lines.
+These are the blocks in the construction of the Witt design in
+\cite[Sections~6--7]{Cuypers}. The field of four elements here
+belongs to the permutation model, independently of the field
+of our incidence.
+
+\paragraph{Four anchors.}
+In $M_{23}$ let $a_0$ be the fixed letter in the twenty-four-point
+model. The heptad through the four anchors avoids $Y$, by selection.
+Fix the three letters $\{a_0\}\cup Y$. The octad obtained by
+adjoining $a_0$ to this heptad meets the three in just $a_0$.
+Thus the anchors lie in a Baer subplane $\Pi_0$.
+
+We can move any one of the four anchors outside $\Pi_0$ while
+fixing the other three. If the other three are collinear, the
+anchor to be moved lies off their line, since a subplane line
+has just three subplane points. Taking this line at infinity,
+the affine translations lie in $\PSL_3(4)$ and act transitively
+on the affine points. Otherwise take the three anchors as
+coordinate vertices, choosing the coordinates so that $\Pi_0$
+is the binary subplane. This is possible by extending the three
+points to a projective frame in $\Pi_0$. In these coordinates the
+frame generates the binary subplane by joins and intersections.
+For $\omega$ of order three in $\F_4^\times$ use
+$\diag(1,\omega,\omega^2)$. The fourth point has at least two
+nonzero binary coordinates, and their images have unequal
+multipliers. Thus its image is outside $\Pi_0$. Both changes of
+coordinates are harmless since $\PSL_3(4)$ is normal in
+$\PGL_3(4)$. The new point lies outside the heptad through $R$,
+as required for independence.
+
+For $M_{24}$ in dimension five choose an auxiliary letter $a_0$
+outside the six-list so that the octad through $R\cup\{a_0\}$
+avoids $Y$. For each $y\in Y$ only the three further letters
+of the octad through $R\cup\{y\}$ could cause a failure. Hence
+at most six of eighteen choices are forbidden. Use the preceding
+argument fixing $a_0$ as well as $Y$. Every five-list is
+independent in this action.
+
+\paragraph{Five anchors.}
+In dimension six the eight-set $S$ has no seven points in an
+octad. For each octad meeting $S$ in six points mark the
+complementary pair in $S$. These pairs form a matching. Indeed
+two distinct octads intersect in at most four points. Choose
+a triple $Y$ containing position $i$, avoiding $j$ and containing
+no marked pair. This is possible by choosing two more points in
+succession, each time avoiding the mates of the points already
+chosen. The unique octad $O$ through $R=S\setminus Y$ avoids
+$Y$, since otherwise $Y$ contains a marked pair.
+
+In the plane for the three letters $Y$, write
+$O=(L\cup M_0)\setminus\{c\}$ for lines meeting at $c$.
+Their four-point halves contain the five anchors in proportions
+$(4,1)$ or $(3,2)$, say with the larger part on $L$. We use
+the following elementary freedom. For a point $p$ off $L$,
+every projectivity of $L$ lifts to an element of $\PSL_3(4)$
+fixing $p$. In adapted coordinates take the block matrix
+$\diag(D,\det(D)^{-1})$ for $D\in\GL_2(4)$. On the five points
+of $L$, $\PGL_2(4)$ is $A_5$ by its faithful action of order
+sixty. In particular one may preserve a triple as a set while
+swapping the remaining two points, by also transposing two of the
+three points in the triple.
+
+In the $(4,1)$ case move the lone point outside $O$ by translation
+with axis $L$. To move one of the four points instead, fix the
+lone point and interchange the chosen point with $c$ on $L$,
+preserving the other three as a set.
+
+In the $(3,2)$ case first move a point on $M_0$, writing $p$ for
+the other one. Preserve the triple on $L$ and interchange the
+two missing points $c,u$ of $L$ by a lift fixing $p$. This takes
+$M_0=pc$ to $pu$, so the point to be moved lands outside $O$.
+
+Finally suppose we remove one of the three points on $L$.
+The other four form a projective frame, two on each line.
+Its full $S_4$ acts in $\PSL_3(4)$. Indeed, for the standard
+binary frame the permutations act in $\GL_3(2)=\SL_3(2)$.
+Changing the frame conjugates this group in $\PGL_3(4)$, where
+$\PSL_3(4)$ is normal. On each of its six sides
+omit the two vertices and the intersection with the opposite side.
+The twelve points left form one orbit. Indeed the group is transitive
+on sides, and the transposition of the endpoints of a side fixes
+its diagonal point and swaps the two other nonvertices, since the
+induced permutation is a nonidentity involution on a projective
+line in characteristic two. The point removed on $L$ is among
+these twelve, whereas $O$ has just eight points. Some frame
+permutation thus moves it outside $O$.
+In every case $R$ together with the replacement is independent,
+since the replacement is outside its unique octad.
+\end{proof}
+
+
+\subsection{Directions in the tangent space of a star}
+
+For an incident pair $(p,x)$ let
+\[
+      \alpha_{p,x}\in T_p^*P,\qquad \beta_{p,x}\in T_x^*X
+\]
+be the two partial differentials of a local equation of $I$.
+Replacing the equation by a unit multiple scales both covectors
+by the same nonzero factor. We work at general points throughout.
+For $a=(v,Y)\in A$ and $g\in G_a$, let $\ell_g$ be the image in
+$T_a A$ of the tangent line of the fibre of $G\to B'$ at $g$.
+
+\begin{lemma}\label{lem:directions}
+For a split allowing exchanges, the lines $\ell_g$ for $g$ above
+a general star $a$ span $T_a A$.
+\end{lemma}
+
+\begin{proof}
+First hold the $r$ other rows $z$ fixed as well. If $u=\dot v$,
+the equations along the curve over $(z,R)$ give
+\begin{equation}\label{eq:motion}
+       u\in L_R=\bigcap_{x\in R}\ker\alpha_{v,x},\qquad
+       \dot y=-\alpha_{v,y}(u)\,h_y(z)\quad(y\in Y).
+\end{equation}
+Here $h_y(z)$ is determined by
+\[
+        \beta_{v,y}(h_y(z))=1,\qquad
+        \beta_{z_i,y}(h_y(z))=0\quad(1\le i\le r).
+\]
+Indeed these $s$ column covectors form a basis by \'etaleness
+of the common-column map. The row covectors from $R$ are
+independent by Section~\ref{sec:grids}, so $L_R$ is a line.
+Along the fibre over $B'$ we have $\dot z=\dot R=0$.
+A zero $u$ would also force all $\dot y=0$ and so kill the
+entire grid tangent. The tangent of the curve therefore gives
+the entire line in~\eqref{eq:motion}.
+
+As we exchange anchors, $h_y(z)$ stays the same. The lines $L_R$
+span $T_vP$. To see this, any covector vanishing on the original
+line is a linear combination of the $\alpha_{v,x}$ for $x\in R$.
+On the line obtained by replacing $x$ all the other covectors
+vanish, and $\alpha_{v,x}$ does not. The latter assertion follows
+from independence of $R\cup\{x'\}$ and \'etaleness in the opposite
+orientation. Thus if the combination vanishes on every replacement
+line then every coefficient is zero. The exchanged grids are on
+the same ordered component, and all open conditions can be imposed
+simultaneously by intersecting finitely many translates on the
+splitting cover.
+
+It follows that for fixed general $z$ the span contains the graph
+\begin{equation}\label{eq:motion-graph}
+      \left\{\left(u,\big(-\alpha_{v,y}(u)\,h_y(z)\big)_{y\in Y}\right)
+                      : u\in T_v P\right\}.
+\end{equation}
+We now vary $z$ to obtain the directions with $u=0$.
+
+Fix the general $(v,Y)$. The $r$ rows in $z$ can range over a
+dense open in $P_Y^r$, by the finite dominant projection used in
+Proposition~\ref{residual:group}. Choose $s$ general test rows
+$p_1,\ldots,p_s$ on $P_Y$. Each deletion of one test row lands in
+the open admitting all the exchanges above. For each $y\in Y$ the
+$s$ covectors
+$\beta_{p_i,y}$ form a basis, and so do any $r$ of them together
+with $\beta_{v,y}$. These are nonempty open conditions.
+In fact a general $s$-tuple on $P_Y$ over general $Y$ occurs in
+a grid over general rows by Section~\ref{sec:grids}, so we may
+apply the common-column \'etaleness test. The same holds with
+one row distinguished as $v$, and we have only finitely many
+subtuples to consider.
+
+Fix $y$ and let $e_i$ be dual to $\beta_{p_i,y}$. Taking $z$ to
+consist of all the test rows except $p_i$ gives
+\[
+                   h_y(z)=e_i/\beta_{v,y}(e_i).
+\]
+The denominators are nonzero by the second basis condition.
+These $s$ vectors are affinely independent in the hyperplane
+$\beta_{v,y}=1$, since they are even linearly independent.
+Subtract the last vector from each of the first $s-1$. Comparing
+coefficients in this basis shows that the differences form a basis
+of $\ker\beta_{v,y}$, even in characteristic dividing $s$.
+
+The $\alpha_{v,y}$ for $y\in Y$ are independent. Choose $u$ on
+which one of them takes value one and the others take value zero.
+Subtracting~\eqref{eq:motion-graph} at two choices of $z$, with
+this same $u$, gives the differences just obtained in that one
+coordinate. We get the entire vertical tangent
+$\bigoplus_{y\in Y}\ker\beta_{v,y}$ of $A\to P$. One graph
+in~\eqref{eq:motion-graph} already projects onto $T_vP$, completing
+the proof.
+\end{proof}
+
+\subsection{The walk through the diagonal}
+
+\begin{proposition}\label{prop:gridwalk}
+For any split allowing exchanges, $G\to A,B'$ satisfies the
+geometric walk criterion of Proposition~\ref{prop:paths}
+with $j=d$ on suitable opens.
+\end{proposition}
+
+\begin{proof}
+Use the smooth maps of Lemma~\ref{lem:hinge}. A step is a pair
+of grids with the same point in $B'$. The map
+$G\times_{B'}G\to G$ to its first grid is a base change of
+$G\to B'$. It is smooth with geometrically integral nonempty
+fibres. Composing with $G\to A$ gives the same properties over
+the open image, by taking the total space over each integral
+geometric fibre. Indeed a smooth map to an integral base with
+integral nonempty geometric fibres has integral total space,
+since it is flat with integral generic fibre. The same argument
+applies to the second grid. Iterating by fibre product over $A$
+therefore gives geometrically integral $W_j$ of dimension
+$d+j(2N-d-e)$. We restrict $A$ to the common image of the two
+step maps, which are interchanged by reversing a step.
+
+At a general $a$ choose $d$ grids $g_1,\ldots,g_d$ over $a$
+whose lines $\ell_{g_i}$ supply a basis of $T_a A$, using
+Lemma~\ref{lem:directions}. Take the walk of diagonal pairs
+$(g_i,g_i)$. At step $i$ lift an incoming tangent vector
+$\dot a_{i-1}$ to $T_{g_i}G$ using smoothness over $A$.
+Use this lift in both copies and add to the second copy any
+vector tangent to the fibre over $B'$. The two derivatives in
+$B'$ still agree, while the outgoing vector in $A$ is
+\[
+                 \dot a_i=\dot a_{i-1}+w_i,\qquad
+                               w_i\in\ell_{g_i}.
+\]
+We can prescribe both endpoints since the $w_i$ can sum to
+any desired difference. The iterated fibre product is smooth over $A$, so $W_d$ is
+smooth at this diagonal walk. Surjectivity of the endpoint
+differential proves dominance. The diagonal supplies just this
+test point. Integrality of the whole walk space is what permits
+the exceptional-fibre estimate of Proposition~\ref{prop:paths}.
+\end{proof}
+
+A label cover of a grid might split at either projection.
+The argument above used no label cover. In applying the walk
+criterion to a labelled grid, we put the labels of $v,Y$ on
+the star and those of $z,R$ on the other side, over $B'$.
+Each underlying rational grid gives its own point of $B'$.
+The multiplicity is bounded, and the requirement that all edges
+be legitimate is a definable restriction. These are exactly the
+allowances in Proposition~\ref{prop:paths}.

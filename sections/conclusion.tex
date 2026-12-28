@@ -1,0 +1,51 @@
+\section{Packing and the remaining gap}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Each original edge deleted in~\eqref{eq:a} has boundedly many
+legitimate labelled lifts. The set of all these lifts therefore
+has size $o(aq^{2s-1})$. By Propositions~\ref{density:lower}
+and~\ref{density:deleted} a grid on the chosen vertices survives
+the deletions on its first $t$ columns. The other $T-t$ columns
+may now be discarded. The original projections are distinct
+within each part, giving a $K_{s,t}$ in the graph left by a
+maximal packing. This is a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:ordinary}
+For a simple graph on at most $Cq^s$ vertices defined by fixed
+first-order formulas, Theorem~\ref{thm:main} and
+Corollary~\ref{cor:power} hold for the induced graph on any
+vertex subset with adjusted constants.
+\end{corollary}
+
+\begin{proof}
+Take the bipartite double cover and select both copies of the
+subset. A biclique projects injectively because a vertex common
+to the two projected parts would give a loop. Each original edge
+is used at most twice by the projected packing. Keeping one
+biclique and removing all others sharing an edge with it therefore
+costs at most $st+1$ copies at each step.
+\end{proof}
+
+
+In dimension four the gap is now between $q^6$ and $q^{27/4}$.
+Can arbitrary vertex restrictions improve on the exponent available
+with definable vertices? The argument here needs $q\Delta$ large,
+both to dominate the spectral error and to discard closed exceptional
+loci. For larger forbidden bicliques there is another limitation.
+In the alternating case the degree bound $D_X\ge 2s-2$ and the
+possibility of a transposition in the Frobenius coset guarantee
+only $2s-4$ compatible marked columns. A longer walk in itself
+does not provide more columns.
+
+\paragraph{Finite checks.}
+The accompanying \href{https://github.com/king-tero/definable-incidence-power-savings}{source package}
+illustrates the support and convexity estimates, the spectral
+argument and the tangent calculation. It also checks the $M_{23}$ and $M_{24}$
+exchanges in explicit permutation models in dimensions five and six,
+and the numerical exponents on a finite range. The proofs here are independent of these scripts and their
+numerical cutoffs.
+
+\paragraph{Use of AI.}
+AI assisted in developing and checking the arguments, locating
+references, preparing the finite checks and editing the manuscript.

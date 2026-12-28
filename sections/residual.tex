@@ -1,0 +1,232 @@
+\section{The two projections of a grid}\label{residual:section}
+
+Fix a selected geometric component $G$ defined over $F$. Distinguish
+one row $v$, write $z$ for the other $r$ rows, and split the columns
+into an ordered $m$-list $Y$ and an ordered $r$-list $R$ of
+\emph{anchors}. This splits the vertex positions into two sets.
+They give maps
+\[
+       G\longrightarrow A,\quad g\longmapsto (v,Y),
+       \qquad
+       G\longrightarrow B,\quad g\longmapsto (z,R).
+\]
+We take $A$ to be the variety of such stars on the common-incidence
+opens, and $B$ to be the variety of $r$ rows on the common curve
+of $R$. Both projections are dominant by the general sublist
+calculation of Section~\ref{sec:grids}. Their dimensions are
+\begin{equation}\label{eq:dimAB}
+     d=\dim A=s+mr,\qquad e=\dim B=rs+r=N-1 .
+\end{equation}
+Both bases are smooth and geometrically integral on opens.
+Indeed, over $Y$ the star has fibre $P_Y$, and over $R$ the
+second base has fibre $P_R^r$. The projections from $G$ are
+generically smooth. Each first forgets some entries of a finite
+\'etale list cover and then forgets some factors in a smooth
+family of products of common-row varieties. For instance, for $B$ we first keep all $s$ rows with $R$
+and then forget the distinguished row on $P_R$. The respective
+relative dimensions are $r(s-m)$ and one.
+
+We want to vary $(v,Y)$ while fixing $(z,R)$, and to repeat this
+operation. In order to count the resulting walks we must control
+the components of the fibre products at \emph{both} projections.
+
+\subsection{Fixing a proper set of inputs}
+
+Work over an algebraically closed field $k$. We first explain why
+the group on common solutions is unchanged after fixing some of
+the inputs as geometric parameters. All fields being compared lie
+in a common algebraic closure, including inseparable elements.
+
+For an integral variety $V$ over $k$ put
+\[
+ K=k(V^s),\qquad K_J=K\,\overline{k(V^J)}
+ \quad(J\subseteq\{1,\ldots,s\}).
+\]
+The empty subproduct has function field $k$.
+
+\begin{lemma}\label{residual:intersection}
+For any two sets of positions $J,J'$,
+\begin{equation}\label{residual:field-intersection}
+ K_J\cap K_{J'}=K_{J\cap J'}.
+\end{equation}
+In particular,
+\[
+ \bigcap_{i=1}^s K_{\{1,\ldots,s\}\setminus\{i\}}=K.
+\]
+These identities hold in arbitrary characteristic.
+\end{lemma}
+
+\begin{proof}
+Extend the constants first to $\overline{k(V^{J\cap J'})}$. The remaining positions form three disjoint groups, namely $J\setminus J'$, $J'\setminus J$, and the positions outside their union. Over the enlarged algebraically closed field, each finite subextension of the algebraic closure of either of the first two function fields is represented by an integral generically finite cover of the corresponding factor. Such a cover is geometrically integral. Its product with a cover of the other factor and with the third factor is therefore integral.
+
+Restricting to finite flat opens shows that the degree of this product cover is the product of the two degrees. Thus the two finite extensions remain linearly disjoint after adjoining the function fields of the other factors. This conclusion applies to their specified embeddings in the common algebraic closure. Indeed their tensor product over the generic base is a field, so its map to the compositum is injective. This argument uses neither separability nor an assumption that the finite extensions are Galois. Taking the union over the finite subextensions proves \eqref{residual:field-intersection}. Iterating it proves the last assertion.
+\end{proof}
+
+\begin{lemma}\label{residual:even-lift}
+Let $H$ be one of the full solution groups in either orientation. Every even permutation of the $s$ input positions has a lift to the splitting field that fixes every solution individually.
+\end{lemma}
+
+\begin{proof}
+An input permutation preserves the unordered solution set. Any lift to its splitting field induces a permutation in $N_{S_D}(H)$, and two lifts differ by an element of $H$. Composition therefore defines a homomorphism
+\[
+ S_s\longrightarrow N_{S_D}(H)/H.
+\]
+The target is abelian in every case under consideration. For $A_D$ it has order two and for $S_D$ it is trivial. The binary affine and Mathieu actions are self-normalising, except for $M_{22}$, whose normaliser is $M_{22}\rtimes C_2$. These permutation-normaliser facts and the construction of the homomorphism are recorded in \cite[Lemma~18.1 and Sections~19--20]{Definable}.
+
+Since $[S_s,S_s]=A_s$, an even position permutation has trivial image in the quotient. Its lift acts on the solutions by an element of $H$. Composing with the inverse of that element gives a lift fixing each solution individually. No compatible choice of lifts for different permutations is needed.
+\end{proof}
+
+
+\begin{lemma}\label{residual:proper}
+Let $s\ge3$ and let $E/K$ be the splitting field of a finite
+separable problem on $V^s$, with the solutions generating $E$
+over $K$. Suppose each even permutation $\sigma$ of the positions
+has a lift $\tau\in\operatorname{Aut}(E)$ fixing every solution and
+carrying $k(V^J)$ onto $k(V^{\sigma(J)})$ for every $J$, including
+the empty and full sets.
+Then the full group on the solutions survives after adjoining
+$\overline{k(V^J)}$ for any proper subset $J$ of the positions.
+\end{lemma}
+
+\begin{proof}
+Extend a lift to the ambient algebraic closure. For the complement
+$J_i$ of position $i$ write
+\[
+                  H_i=\Gal(E/(E\cap K_{J_i})).
+\]
+This is the group after the indicated base change, viewed as a
+subgroup of $\Gal(E/K)$. A lift taking $i$ to $i'$ transports
+$H_i$ to $H_{i'}$. It also centralises $\Gal(E/K)$, since it fixes
+all solutions and the permutation representation is faithful.
+Thus the $H_i$ are equal by transitivity of the even permutations.
+Their fixed fields in $E$ coincide and lie in
+$\bigcap_i K_{J_i}=K$ by Lemma~\ref{residual:intersection}.
+This gives the full group in each case and hence for every smaller
+subproduct.
+\end{proof}
+
+\subsection{The star projection}
+
+\begin{proposition}\label{residual:group}
+The geometric generic fibre of $G\to A$ is integral for every
+selected ordered component and every split of the indicated sizes.
+\end{proposition}
+
+\begin{proof}
+Set $k=\overline F$, $k_0=\overline{k(Y)}$.
+We take two successive geometric generic fibres, first by
+closing $k(Y)$ and then by closing $k_0(v)$.
+
+\paragraph{An independent square.}
+Take an ordered independent $s$-list containing $Y$. Such a
+completion exists among the full solution set. It need not be
+contained in our $T$-list. The associated component of the
+$s$-by-$s$ grid dominates both vertex products. Over an open
+of the column product $X^s$ it is a finite \'etale cover given
+by one orbit on ordered row solutions. In this transposed
+problem Lemmas~\ref{residual:even-lift} and~\ref{residual:proper}
+show that the whole group survives after adjoining $k_0$, since
+$m<s$. Thus this particular orbit stays transitive. The geometric
+generic $Y$-fibre of the square is integral. Indeed every component
+after this extension of constants dominates the remaining column
+product, by finite \'etaleness on the open. Checking on this open suffices. The generic fibre before
+extending constants is integral, and its coordinate rings embed
+in its function field. These injections persist after extension
+of constants by flatness. The function field tensored with
+$k_0$ is a domain by the connected finite \'etale calculation
+over the remaining column product.
+
+\paragraph{Reading the square over its rows.}
+Before closing $k(Y)$, the splitting group of the remaining
+columns over the incidence of $Y$ and the $s$ rows is the
+pointwise stabiliser $J=(G_X)_{(Y)}$. This follows by adjoining
+the ordered $m$ entries in the original splitting field.
+After closing $k(Y)$ the base is an open of $P_Y^s$ over $k_0$.
+The resulting group $J_0$ is normal in $J$, since the constant
+extension is normal. The preceding paragraph says that $J_0$
+is transitive on the orbit of the ordered $s-m$ further entries of
+the independent square. Here we use that forgetting these entries
+over general rows and $Y$ is finite \'etale. We check the required
+consequence for our full list of $r$ anchors.
+
+\begin{itemize}
+\item When $s=4$, $T=s$. Choose the square to be the specified
+component itself. Then the orbit just obtained is precisely its
+ordered anchor orbit.
+\item For $s\ge5$ in the alternating and symmetric actions,
+$J$ is $A_n$ or $S_n$ on $n=D_X-m\ge s+1$ letters. All $s$-lists
+are independent and form one orbit. Thus $J_0$ is transitive on
+single remaining letters and contains $A_n$ by normality, since
+$n\ge6$. This suffices for ordered $r$-tuples because $r\le n-2$.
+\item For $M_{12}$ in dimension five, $J$ has order $720$ by
+sharp five-transitivity. The square gives transitivity of $J_0$
+on all $10\cdot9\cdot8=720$ ordered triples of remaining letters.
+Hence $J_0=J$.
+\item The two-point stabilisers in $M_{23}$ and $M_{24}$ and
+the three-point stabiliser in $M_{24}$, all pointwise, are
+respectively $\PSL_3(4)$, $M_{22}$ and $\PSL_3(4)$.
+They are simple and transitive on the remaining letters
+\cite[Section~7]{Cuypers}. Projection of the square orbit
+onto its first additional letter makes $J_0$ transitive on those
+letters too. Thus $J_0=J$.
+\end{itemize}
+In all cases our specified ordered orbit of $R$ remains transitive
+after closing $k(Y)$, even if we had several possible orbits.
+Over $k_0$ this gives an integral finite \'etale cover of an open
+of $P_Y^s$.
+
+\paragraph{The distinguished row.}
+Use Lemma~\ref{residual:proper} on this last cover with
+$V=P_Y$ and constants $k_0$, taking its splitting field in the
+faithful action on ordered anchor lists. The even row lifts from
+Lemma~\ref{residual:even-lift} fix all columns, in particular
+$Y$ and every such list. On extending to the ambient closure
+they preserve $k_0$ setwise and preserve the splitting field
+generated by these lists. Since they fix $k(Y)$ pointwise, they
+transport the subproduct fields of $P_Y^s$ over $k_0$ according
+to the row permutation. Closing the coordinate field of the single row
+$v$ leaves the anchor-list action transitive. The remaining base
+is an open of the integral product $P_Y^r$ over
+$\overline{k_0(v)}$, and the connected finite \'etale cover is
+integral. Since $k_0$ is algebraic over $F(Y)$,
+$\overline{k_0(v)}=\overline{F(A)}$. This is the geometric generic
+star fibre, of dimension $r(s-m)$.
+\end{proof}
+
+\subsection{The projection to the other positions}
+
+For $G\to B$ we can allow a disconnected geometric generic fibre.
+The reason is that we will never have to centre a function on this
+side. We can remember a finite additional coordinate.
+
+\begin{lemma}\label{lem:hinge}
+On dense opens over $F$ there is a finite \'etale cover $B'\to B$
+and a factorisation $G\to B'\to B$ such that the two projections
+from $G$ to $A$ and $B'$ are smooth with geometrically integral
+fibres over their images. Their relative dimensions are unchanged.
+\end{lemma}
+
+\begin{proof}
+Take the relative algebraic closure of $F(B)$ in $F(G)$.
+It is finite separable, since the map to $B$ is generically
+smooth. The extension of $F(G)$ over this intermediate field
+is regular. Normalising $B$ in the intermediate field and
+shrinking gives a finite \'etale cover $B'\to B$ and, on an
+open of $G$, the factor map to $B'$. Its geometric generic
+fibre is integral by regularity. The cover is geometrically
+integral, since it is dominated by the geometrically integral $G$.
+
+For both projections use the smooth loci and spread geometric
+irreducibility of the generic fibres to dense opens in the bases
+\cite[Tag~0559]{Stacks}. Smoothness already gives geometric
+reducedness. Restrict $G$ to the common open. Further
+open restrictions preserve smoothness and keep each nonempty
+fibre geometrically integral. The images of the smooth maps
+are open.
+\end{proof}
+
+In particular every rational grid in this open already supplies
+a rational point of $B'$ by the factor map. We make no choice of
+a rational lift for arbitrary points of $B$. The fibres over $B'$
+are curves, and their tangents in $G$ agree with the tangents
+along $B$, since $B'\to B$ is \'etale.

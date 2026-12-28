@@ -1,0 +1,34 @@
+{
+  "2": {
+    "exceptional_dimension": 1,
+    "max_four_step": 6,
+    "signed_and_absolute_scaled_traces": [
+      6048,
+      3149280
+    ]
+  },
+  "3": {
+    "exceptional_dimension": 2,
+    "max_four_step": 15,
+    "signed_and_absolute_scaled_traces": [
+      35500032,
+      12508950528
+    ]
+  },
+  "5": {
+    "exceptional_dimension": 4,
+    "max_four_step": 45,
+    "signed_and_absolute_scaled_traces": [
+      453980160000,
+      192581038080000
+    ]
+  },
+  "7": {
+    "exceptional_dimension": 6,
+    "max_four_step": 91,
+    "signed_and_absolute_scaled_traces": [
+      172006987235328,
+      92462502243041280
+    ]
+  }
+}

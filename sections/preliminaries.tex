@@ -1,0 +1,272 @@
+\section{Counting tools and the two vertex supports}\label{sec:prelim}
+
+\subsection{Uniformity}
+
+All the finite fields in a limiting argument will have orders tending
+to infinity. Our algebraic arguments use a nonprincipal ultraproduct
+$F$ of these fields, with algebraic closure $\overline F$.
+We follow~\cite[Section~3]{Definable}. A fixed finite presentation
+over $F$ is read in the factors by choosing representatives for its
+coefficients. After restricting to a set in the ultrafilter, open
+conditions and the geometric properties used below persist in these
+presentations. We use limits and large-order estimates along the
+same ultrafilter. In particular, a bounded number of choices of
+bounded-complexity formulas reduces to fixed formulas with parameters.
+No formula is required for the chosen vertex subsets.
+
+The uniform counting theorem
+of Chatzidakis, van den Dries and Macintyre~\cite[Theorem~3.7 and Proposition~3.8]{CDM}
+gives a finite list of possibilities for the sizes of nonempty
+definable fibres,
+\[
+                    b q^d+O(q^{d-1/2}),
+\]
+with $d$ a nonnegative integer and $b>0$ rational. The alternatives
+are definable in the parameters. We use Lang--Weil~\cite{LangWeil1954}
+on fixed geometric families, with $b=1$ for a geometrically integral
+$d$-fold. A proper closed locus on such a variety costs $O(q^{d-1})$
+points. This last estimate also holds for the union of a bounded
+number of conjugate proper loci.
+
+Whenever we call a partition bounded and definable, both its
+number of cells and their defining complexities are bounded. The
+bounds can depend on our original formulas and fixed numerical
+data, but are uniform in the field, its characteristic and the
+values of parameters.
+
+\subsection{A spectral estimate for sparse incidences}
+
+A density error of order $q^{-1/2}$ would hide a relation of
+density $q^{-1}$. We need the square-root saving \emph{relative to
+the incidence count}. We give a sufficient condition in terms of
+walks of fixed length. The proof is in Appendix~\ref{sec:sqrt}.
+
+Let $U,V$ be definable sets of sizes $O(q^d),O(q^e)$ and let
+$E(v,u)$ be a bounded nonnegative integer multiplicity with
+definable level sets. We picture $E$ as an incidence with
+$O(q^N)$ edges counted with multiplicity. We assume
+\begin{equation}\label{eq:degrees}
+ \sum_v E(v,u)\ll q^{N-d},\qquad
+ \sum_u E(v,u)\ll q^{N-e},\qquad N\ge\max(d,e),
+\end{equation}
+where the three dimensions are fixed positive integers.
+Use measure $q^{-d}$ per point on $U$ and $q^{-e}$ on $V$.
+Write $\int_U f=q^{-d}\sum_{u\in U}f(u)$, and similarly on $V$.
+The operator and its two-step walk matrix are
+\begin{equation}\label{eq:operator}
+ \mathcal T f(v)=q^{e-N}\sum_u E(v,u)f(u),\qquad
+ H=\mathcal T^*\mathcal T=q^{-b}E^{\mathsf T}E,\qquad b=2N-d-e .
+\end{equation}
+Indeed $q^{-N}\sum E(v,u)f(u)g(v)=\int_V g\,\mathcal T f$.
+The row sums of the symmetric matrix $H$ are bounded, so
+$\|\mathcal T\|_{2\to2}=O(1)$.
+
+\begin{theorem}[A bounded power of the walk matrix]\label{thm:walk}
+Suppose that for some fixed positive integer $l$,
+\begin{equation}\label{eq:walk}
+                    H^l(u,u')\ll q^{-d}\quad(u,u'\in U).
+\end{equation}
+After omitting a definable set of $O(q^{d-1})$ points of $U$,
+there is a bounded definable partition of the remaining points
+into cells of size $\asymp q^d$ such that
+\begin{equation}\label{eq:mixing}
+                  \|\mathcal T f\|_2\ll q^{-1/2}\|f\|_2
+\end{equation}
+for every function $f$ vanishing on the omitted set and summing
+to zero on each cell. The constants are uniform for fixed complexity,
+dimensions, $l$ and constants in the hypotheses.
+\end{theorem}
+
+Two features matter. We may impose further definable restrictions
+on the edges before choosing the partition. The walk bound persists
+by nonnegativity. After choosing the partition we may test with
+arbitrary functions, even ones selected in light of that partition.
+
+\begin{lemma}\label{lem:power}
+It suffices that for some fixed positive integer $j$ one has
+$H^j=D+R$, where $D,R$ are symmetric and nonnegative entrywise,
+$D(u,u')\ll q^{-d}$ and the row sums of $R$ are $O(q^{-1})$.
+\end{lemma}
+
+\begin{proof}
+Both $D$ and $R$ are bounded by $H^j$ entrywise and hence have
+bounded row and column sums. Expand $(D+R)^d$. A term with a factor $D$ has entries $O(q^{-d})$
+by the bounded row and column sums of the other factors. The same
+bound holds for the row sums of $R^d$. This gives~\eqref{eq:walk}
+with $l=jd$.
+\end{proof}
+
+
+Here are three applications, in increasing order of geometric
+content.
+\begin{enumerate}
+\item A bounded multiplicity on the full product satisfies
+\eqref{eq:walk} with $N=d+e$ and $l=1$. The same holds for a
+multiplicity supported on an arbitrary definable subset of the
+product.
+\item If two points of $U$ have $O(q^{b-d})$ common neighbours
+counted with multiplicities, then $H(u,u')\ll q^{-d}$.
+We may allow $O(1)$ exceptional partners per point, provided
+$N-e\ge1$. Indeed each exceptional entry is
+$O(q^{-b}q^{N-d})=O(q^{e-N})$ by~\eqref{eq:degrees}. Taking the
+entries above $Cq^{-d}$ for large $C$ as the exceptional set
+preserves symmetry. Apply Lemma~\ref{lem:power} with $j=1$.
+\item The next criterion replaces a count of common neighbours
+by a dominance test. It works even when two general points have
+no common neighbour.
+\end{enumerate}
+
+\begin{proposition}[A geometric walk criterion]\label{prop:paths}
+Suppose $U,V$ consist of rational points of varieties $A,B$ of
+dimensions $d,e$, possibly restricted to definable subsets and
+equipped with boundedly many labels per point. Suppose $A$ is
+geometrically integral. Let a variety $G$ of dimension $N$ map
+to $A$ and $B$ with fibre dimensions at most $N-d$ and $N-e$.
+Assume $E(v,u)$ is bounded by a constant times the number of
+rational points of $G$ over the underlying pair. All presentations
+and label maps have bounded complexity, and $E$ is as above.
+
+Form the full space of walks with $j$ steps from $A$ back to $A$,
+each step passing through $B$,
+\[
+        W_j=(G\times_B G)\times_A\cdots\times_A(G\times_B G).
+\]
+If $W_j$ is geometrically integral of dimension $d+jb$ and
+dominates $A\times A$ by its endpoints, the conclusion of
+Theorem~\ref{thm:walk} holds.
+\end{proposition}
+
+\begin{proof}
+For uniformity we work along an arbitrary sequence as in
+Section~\ref{sec:prelim}. The loci where a geometric fibre dimension
+exceeds a prescribed bound are constructible in the given families
+\cite[Section~37.30]{Stacks}. We take their closures over $F$.
+The resulting fixed closed sets specialise with bounded complexity
+and still contain the loci where these bounds fail. Thus a
+sequence contradicting uniformity would also contradict the
+argument below.
+
+The two fibre bounds imply~\eqref{eq:degrees}. Every term of
+$H^j(u,u')$ counts paths with factor $q^{-jb}$. An underlying
+path in $W_j$ contributes with bounded multiplicity, since $j$
+is fixed and each vertex has boundedly many labels.
+Outside a symmetric proper closed locus $F_0\subset A^2$, the
+endpoint fibres have dimension at most $jb-d$. Thus entries
+there are $O(q^{-d})$.
+
+The inverse image of $F_0$ in $W_j$ has dimension at most
+$d+jb-1$. By fibre dimension for its map to the \emph{first}
+endpoint, outside a proper closed subset of $A$ the fibres have
+dimension at most $jb-1$. This gives exceptional row mass
+$O(q^{-1})$ at each retained point. The second use of fibre
+dimension is important here. A bound for the total exceptional
+mass would give no such pointwise conclusion.
+
+Remove the exceptional first endpoints, costing $O(q^{d-1})$
+labels. By walk reversal and symmetry of $F_0$ this also deals
+with the other endpoints. Powers of the new walk matrix are
+bounded entrywise by restrictions of the original powers, since
+we only lost walks. Splitting its $j$th power according to $F_0$
+now gives the two matrices of Lemma~\ref{lem:power}.
+\end{proof}
+
+
+\begin{example}\label{ex:badwalk}
+One dominant component would not suffice. On two copies of
+$\F_q^2$ join $(x,y)$ to $(m,c)$ if $x=m$ or $y=mx+c$.
+Two points with different abscissae determine a line, giving a
+dominant component of $W_1$. Yet with $N=3$ the conclusion fails.
+
+Indeed, after any allowed omissions, all but $O(1)$ vertical
+fibres still have at least $q/2$ points. Take a nonzero function
+constant on the retained part of each such fibre, zero elsewhere
+and summing to zero on every cell. This requires only boundedly
+many linear conditions. The operator of $x=m$ on this function
+has norm at least $1/\sqrt2$ times its input norm. The line
+operator on all mean-zero functions has norm at most $q^{-1/2}$,
+since its unnormalised Gram matrix is $qI$ plus the all-ones
+matrix minus the sum of the all-ones blocks on vertical fibres.
+The intersection of the two relations is the permutation
+$(x,y)\mapsto(x,y-x^2)$ and contributes norm $1/q$.
+Thus the large norm persists.
+\end{example}
+
+\subsection{Where a counterexample could live}
+
+Put $M=(s+t)/2$. Suppose the packing assertion fails. By taking
+$L\to\infty$ and $c\to0$ we obtain a sequence with
+$e=e(A,B)\gg q^{2s-1-1/M}$, the ratio tending to infinity, and
+maximum packing size $o(e)$. Necessarily $q\to\infty$. Delete
+all edges of a maximal packing. This leaves $(1-o(1))e$ edges, and now
+any $s$ distinct vertices on either side have at most $t-1$
+common neighbours. The star count gives $O(q^{2s-1})$ surviving
+edges, so $e=O(q^{2s-1})$ even before deletion. Set
+\begin{equation}\label{eq:a}
+    a=\min(1,e/q^{2s-1}),\qquad a^M q\longrightarrow\infty,
+              \qquad e\asymp a q^{2s-1}.
+\end{equation}
+
+Apply Theorem~\ref{thm:walk} on both sides of the original
+relation, using $N=2s$ and taking both vertex dimensions to be $s$.
+Omitted vertices support $O(q^{2s-2})$ surviving edges by the
+star count with these vertices first. Thus one cell pair
+$U_0,V_0$ carries $\gg aq^{2s-1}$ surviving edges. Write
+$A'=A\cap U_0$, $B'=B\cap V_0$. Both sets have size $\gg aq^s$,
+since counting $s$-sets in $A'$ and using convexity gives
+$O(|A'|q^{s-1}+q^s)$ surviving edges, and one can interchange the
+sides.
+
+Replace the two indicators in turn by their averages on their
+cells, keeping zero outside. Each difference sums to zero on all
+cells of the relevant partition, and~\eqref{eq:mixing} gives
+\[
+ \frac{|A'||B'|}{|U_0||V_0|}\,e(U_0,V_0)
+      =e(A',B')+O(q^{2s-1/2}).
+\]
+The size bounds for $A',B'$ make the left coefficient
+$\gg a^2$, and $e(A',B')\le e$.
+Since $qa^4\to\infty$, the full relation on this pair has
+$o(q^{2s})$ edges. Definable counting improves this to
+$O(q^{2s-1})$. We henceforth use just this pair and fix the
+ultraproduct of the resulting sequence.
+
+\subsection{Recovering the two supports at the incidence scale}
+
+\begin{lemma}\label{mix:support}
+Let $s\ge4$ and let $\Gamma$ be a definable relation on two definable label sets
+$\widetilde P,\widetilde X$ of sizes $O(q^s)$, with all degrees
+$O(q^{s-1})$. On either side, each label has $O(q^{s-2})$ common
+neighbours with every other label except for $O(1)$ partners.
+Suppose two arbitrary vertex subsets span $O(aq^{2s-1})$ edges
+of $\Gamma$, of which $\gg aq^{2s-1}$ have been retained. If
+$0<a\le1$ and $a\sqrt q\to\infty$, there are subsets of the chosen
+vertices of sizes $O(\lambda q^s)$ and $O(\mu q^s)$ carrying
+$\gg aq^{2s-1}$ retained edges, where
+\[
+              0<\lambda,\mu\le1,\qquad\lambda\mu\asymp a .
+\]
+\end{lemma}
+
+\begin{proof}
+Now take $N=2s-1$ with both vertex dimensions $s$. The
+common-neighbour test after Lemma~\ref{lem:power} applies in
+each orientation, since $b-s=s-2$. Omitted vertices cost
+$O(q^{2s-2})$ edges by the degree bound. Choose a cell pair
+carrying $\gg aq^{2s-1}$ retained edges and let $\lambda,\mu$
+be the proportions of chosen vertices in the two cells.
+Replacing the indicators by their averages as before, the
+number of edges of $\Gamma$ between the chosen vertices in
+the two cells is
+\[
+     \lambda\mu\,|\Gamma\cap(\text{cell pair})|
+                           +O(q^{2s-1-1/2}).
+\]
+Its order is $aq^{2s-1}$, and the error is negligible.
+The full cell pair carries $\asymp q^{2s-1}$ edges by the
+degree bound and definable counting, since $aq\to\infty$.
+This proves the assertion.
+\end{proof}
+
+The upper bound \emph{before} deletion is what controls the
+product of the two support sizes. The retained edges within
+these supports can be chosen arbitrarily.

@@ -1,0 +1,301 @@
+\section{Counting on arbitrary subsets}\label{sec:count}
+
+We now bring the two arguments together. The grid walk controls
+a function on a star after its cell means have been removed. To
+control those means we will use a simpler walk, starting at a
+single column. The order of these two partitions matters.
+
+\subsection{The partitions}
+
+For the rest of the proof the vertices carry their actual labels.
+All counts use the measures of Section~\ref{sec:prelim}, with
+the exponents given below. On a vertex label set the mass per
+label is $q^{-s}$. On tuples of independent vertex variables
+we use product measure. A $k$-star is a row with $k$ labelled
+columns incident in the full underlying relation $I$, without
+requiring legitimacy. Give each such tuple mass
+$q^{-d_k}$, where $d_k=s+kr$. Its total mass is bounded by
+the full degree bounds and bounded multiplicities of labels.
+A zero-star is a single row. We allow repeated columns in these
+auxiliary estimates.
+
+We describe all the partitions before choosing the cells that
+carry the surviving edges. All restrictions used to obtain the
+partitions are definable. They include no arbitrary vertex
+indicators or deletion sets.
+
+\paragraph{From a star to the other grid positions.}
+For each selected component, every split allowing exchanges and every
+distinguished row, apply Proposition~\ref{prop:gridwalk} and the
+walk criterion to the corresponding labelled part of $\Omega$.
+Use the dimensions in~\eqref{eq:dimAB} and normalise grids by
+$q^{-N}$. This gives a partition of the good $m$-stars into
+boundedly many cells of mass $\asymp1$. All grids of $\Omega$
+on the component already project into the indicated open of the
+star domain by Section~\ref{sec:grids}. In each application, stars
+discarded within this domain have mass $O(q^{-1})$.
+Their inverse image in the grid count has mass $O(q^{-1})$
+by~\eqref{eq:degrees}. We keep each such partition separately.
+
+\paragraph{From a column to the rest of a star.}
+For $1\le k\le m$ apply Theorem~\ref{thm:walk} to the incidence
+from one column to the remaining $(k-1)$-star, first for all
+$k$-stars, and at $k=m$ also for the restriction to each cell
+just constructed. The dimensions and total exponent in
+\eqref{eq:degrees} are $s,d_{k-1},d_k$ respectively. Indeed a
+fixed column has $O(q^{kr})$ completions and a fixed remaining
+star has $O(q^r)$ choices for the column. For a pair of columns
+over different points of $X$, the number of common
+completions is at most
+\[
+              O(q^{s-2+(k-1)r})=O(q^{2d_k-2s-d_{k-1}}),
+\]
+by separation of the neighbourhood divisors. There are only
+$O(1)$ partners above the same vertex. This proves the walk
+hypothesis by the common-neighbour test, since $d_k-d_{k-1}=r$.
+Make these partitions on the column labels for every possible
+tested position.
+
+\paragraph{From a row to its anchors.}
+For $j\in\{1,r\}$ consider the incidence from one row to a $j$-tuple
+of column labels, using $I$. Restrict the tuples to an open
+on which there are $O(q^{s-j})$ possible row labels, as supplied
+by Section~\ref{sec:grids}. For $j=1$ use all columns.
+These opens were imposed when defining $\Omega$. Here the dimensions
+are $s,js$ and the total exponent is $d_j$. The degree on the
+row side is $O(q^{jr})$. Two rows over distinct vertices have
+$O(q^{j(s-2)})=O(q^{2d_j-2s-js})$ common tuples, and
+$d_j-js=s-j\ge1$. This gives the row partitions for the
+anchor estimates below.
+
+\paragraph{On the vertex products.}
+Use Theorem~\ref{thm:walk} in each direction on $\Gamma$ as
+in Lemma~\ref{mix:support}. Also apply the full product case
+from one row to the other $s-1$ rows, with the bounded definable
+multiplicity counting all grids of $\Omega$ on that row tuple.
+The total exponent is $N=s^2$. We use the row kernel only after all the column
+weights have become constant on their cell. We must already
+account for this cell condition when we construct the kernel.
+Take the common refinement of the column partitions already
+obtained, and use a separate row kernel for each column cell,
+requiring all $T$ columns in that cell. Do this for every row
+position, then refine the row partitions. At each refinement of
+vertex partitions, omit the union of the exceptional sets and
+any cells of size $O(q^{s-1})$. The total omitted size is still
+$O(q^{s-1})$ on each side. A function supported on one final cell
+and centred there sums to zero on every earlier cell on its side.
+
+\subsection{The densities that must be retained}
+
+Inside the two supports of sizes $O(\lambda q^s),O(\mu q^s)$
+given by Proposition~\ref{thin:geometry}, choose a pair of final
+cells $U_0,V_0$ carrying $\gg aq^{2s-1}$ surviving edges.
+Indeed the omitted vertices cost $O(q^{2s-2})$ edges.
+Let $u$ and $w$ be the indicators of the respective support
+subsets within these cells, extended by zero. Write
+\[
+ \rho=\frac{\sum u}{|U_0|},\qquad \sigma=\frac{\sum w}{|V_0|},
+ \qquad \bar u=\rho 1_{U_0},\qquad \bar w=\sigma 1_{V_0}.
+\]
+The chosen labels span $\asymp aq^{2s-1}$ legitimate edges before
+deletion. The two replacements in Lemma~\ref{mix:support} cost
+$O(q^{2s-1-1/2})$. As there, the full cell pair must therefore
+carry $\asymp q^{2s-1}$ legitimate edges, whence
+$\rho\sigma\asymp a$. Since $\rho\ll\lambda$,
+$\sigma\ll\mu$ and $\lambda\mu\asymp a$, we have
+$\rho\asymp\lambda$, $\sigma\asymp\mu$, and $\rho\ll\sigma$.
+It follows that our target mass
+\begin{equation}\label{eq:target}
+    \Delta=\rho^s\sigma^t
+        =(\rho\sigma)^{(s+t)/2}(\sigma/\rho)^{(t-s)/2}
+        \gg a^M
+            \qquad\text{satisfies}\qquad q\Delta\to\infty .
+\end{equation}
+
+We count grids in $\Omega$ with all row labels in $U_0$ and
+all $T$ column labels in $V_0$. By Proposition~\ref{grids:rich}
+their unweighted mass is $\asymp1$. Put the weight $u$ on
+each row and $w$ on the first $t$ columns, called the active
+columns. The others carry $1_{V_0}$. During averaging, a weight
+$u$ or $w$ can have been replaced by $\bar u$ or $\bar w$.
+We will show that each signed replacement costs at most
+\begin{equation}\label{eq:budget}
+          O(q^{-1/2}\Delta^{1/2}+q^{-1})=o(\Delta).
+\end{equation}
+The factors of $\Delta$ in this estimate will come from the
+two sides of one application of Cauchy--Schwarz.
+
+
+\subsection{The two norm estimates}
+
+\begin{lemma}\label{lem:star}
+On full $k$-stars, $0\le k\le m$, the integral of the product of
+the row and column weights is $O(\rho\sigma^h)$ when $h$ of the
+columns are active. For an $m$-star let $f$ be this product with
+one active column replaced by $w-\bar w$. Then
+\[
+   \|f\|_2^2\ll\rho\sigma^h,\qquad
+   \left|\int_C f\right|\ll q^{-1/2}(\rho\sigma^h)^{1/2}
+\]
+on every star cell $C$ chosen for a grid walk. The norm bound
+also holds on the full star space.
+\end{lemma}
+
+\begin{proof}
+We induct on $k$. The row alone has integral $O(\rho)$. A column
+without an active weight can be dropped at bounded cost by the
+full degree bound. For an active column write $w=\bar w+(w-\bar w)$.
+The constant part costs $O(\sigma)$ times the integral for the
+remaining star, including when the column was already averaged.
+For the centred part apply~\eqref{eq:mixing} from this column to
+the remaining star, followed by Cauchy--Schwarz. The column norm
+is $O(\sqrt{\sigma})$. The other factor has squared norm
+$O(\rho\sigma^{h-1})$ by induction, since all remaining weights
+are in $[0,1]$. Thus the error is
+$O(q^{-1/2}\sqrt{\rho\sigma^h})=O(\rho\sigma^h)$ since
+$\rho\sigma^h\ge\Delta$ and $q\Delta\to\infty$. This proves the induction. The same centred
+estimate for the kernel restricted to $C$ proves the second
+inequality. For the first use $(w-\bar w)^2\le 2(w+\bar w)$
+and apply the nonnegative bound.
+\end{proof}
+
+\begin{lemma}\label{lem:anchors}
+For $j=1,r$ and a labelled $j$-tuple $R$ on the anchor open put
+\[
+           x_j(R)=q^{j-s}\!\sum_{p:\,p\sim R} u(p),
+\]
+where incidence means adjacency in $I$ to every underlying entry.
+There is a function $b_j$ with
+\begin{equation}\label{eq:anchor-var}
+ 0\le b_j\ll\rho,\qquad 0\le x_j\ll1,\qquad
+       \int |x_j-b_j|^2\ll q^{-1}\rho .
+\end{equation}
+Here and below the mass on a $j$-tuple of anchors is $q^{-js}$.
+\end{lemma}
+
+\begin{proof}
+Take $b_j$ to be the same sum using $\bar u$.
+The degree bound gives both pointwise estimates. The difference
+is the image of $u-\bar u$ under the row-to-anchor operator,
+and $\|u-\bar u\|_2^2\ll\rho$. Apply~\eqref{eq:mixing}.
+\end{proof}
+
+Fix an active column to be tested, a split allowing exchanges
+with this column in $Y$, and a distinguished row $v$. Write
+$h$ for the number of active entries in $Y$, so $R$ has $t-h$
+active entries. All row weights are still $u$.
+Write $f$ for the signed product on $(v,Y)$ as in
+Lemma~\ref{lem:star}. On the other side write $g$ for the
+product on $(z,R)$ pulled back to the labelled points over
+$B'$. We may multiply $g$ by any further function of these
+positions of absolute value at most one. In particular this
+allows the indicator of a deleted edge there.
+
+With $\mathcal T$ the corresponding grid operator, set $f_*$ to
+zero on the omitted stars in its domain and equal to $f$ on
+the other stars. We claim
+\begin{equation}\label{eq:twonorms}
+       \|\mathcal T f_*\|_2^2\ll q^{-1}\rho\sigma^h,\qquad
+                  \|g\|_2^2\ll \rho^r\sigma^{t-h}.
+\end{equation}
+Indeed, project $f_*$ onto the functions constant on each retained
+star cell and zero outside. By Lemma~\ref{lem:star} the projection
+has squared norm
+\[
+             \sum_C \frac{|\int_C f|^2}{\int_C 1}
+                              \ll q^{-1}\rho\sigma^h
+\]
+since each retained cell has mass $\asymp1$. On it use the bounded norm of $\mathcal T$.
+On the orthogonal remainder use~\eqref{eq:mixing} and the first
+bound of that lemma.
+
+For the other estimate, write $W(R)$ for the product of all the
+column weights on $R$. Summing the $r$ rows first and using the
+bounded degree of $B'\to B$ gives
+\[
+          \|g\|_2^2\ll \int W(R)x_r(R)^r .
+\]
+Here $x_r$ normalises each row sum by $q$, as $s-r=1$.
+By~\eqref{eq:anchor-var} and $r\ge2$ we have
+$x_r^r\ll\rho^r+|x_r-b_r|^2$. Also $0\le W\le1$ and
+$\int W\ll\sigma^{t-h}$ by the product measure on the anchors.
+The bound is therefore $O(\rho^r\sigma^{t-h}+q^{-1}\rho)$,
+which proves~\eqref{eq:twonorms} since
+$\rho^{r-1}\sigma^{t-h}\ge\Delta$ and $q\Delta\to\infty$.
+
+\subsection{Averaging and deletion}
+
+\begin{proposition}\label{density:lower}
+The weighted grid count with weights $u$ on all rows and $w$ on
+the active columns, normalised by $q^N$ and with all other columns
+restricted to $V_0$, is $\gg\Delta$.
+\end{proposition}
+
+\begin{proof}
+Replace each active column in turn by its average. On each
+component choose a split for the column being replaced by
+Lemma~\ref{lem:exchange}. First remove the grids above the
+exceptional stars for this test, at cost $O(q^{-1})$ in the
+normalised signed sum. On the rest the difference is
+$\int g\,\mathcal T f_*$. Cauchy--Schwarz and~\eqref{eq:twonorms}
+bound it by
+\[
+               O\left(q^{-1/2}
+                  (\rho\sigma^h)^{1/2}(\rho^r\sigma^{t-h})^{1/2}
+                 \right)=O(q^{-1/2}\Delta^{1/2}).
+\]
+This proves~\eqref{eq:budget} after summing over the boundedly
+many components. The exceptional stars were discarded before
+Cauchy--Schwarz. Keeping their mass inside a square root would
+be too costly.
+
+After the column replacements, the common factor is $\sigma^t$.
+Replace the rows one at a time using the row product kernel for
+$V_0$. The centred row has norm $O(\sqrt\rho)$ and the product
+on the others has norm $O(\rho^{r/2})$. Thus each replacement
+costs $O(q^{-1/2}\sigma^t\rho^{s/2})$, within~\eqref{eq:budget}.
+The final count is $\Delta$ times the unweighted mass of the
+grids in the cell pair. This mass is bounded below by
+Proposition~\ref{grids:rich}.
+\end{proof}
+
+
+\begin{proposition}\label{density:deleted}
+Let $\mathcal D$ be any set of $b_0q^{2s-1}$ legitimate labelled
+edges, with $b_0=o(a)$. The part of the count in
+Proposition~\ref{density:lower} whose first $t$ columns use at
+least one edge of $\mathcal D$ is $o(\Delta)$.
+\end{proposition}
+
+\begin{proof}
+Mark a row and an active column, and require their edge to belong
+to $\mathcal D$. When averaging any \emph{other} active column,
+choose a distinguished row different from the marked row.
+Work component by component as in Proposition~\ref{density:lower}.
+Use Lemma~\ref{lem:exchange} to put the tested column in $Y$ and
+the marked column in $R$. The extra indicator then depends only
+on $(z,R)$, so~\eqref{eq:twonorms} applies with this indicator in
+$g$. Each replacement still costs~\eqref{eq:budget}. In particular
+we need no definability for $\mathcal D$.
+
+Factor out $\sigma^{t-1}$ and keep all the row indicators.
+For a marked column label $x$ set
+\[
+                  y(x)=q^{1-s}\sum_{p:\,(p,x)\in\mathcal D}u(p).
+\]
+We have $0\le y\le x_1\ll1$ and $\int y\le b_0$.
+For each choice of $x$ and the $s$ rows there are boundedly many
+grid completions by finiteness over the row product. Summing the
+rows separately therefore bounds the remaining normalised mass
+by a constant times
+\[
+    \int w(x)y(x)x_1(x)^r
+       \ll \rho^r b_0+\int|x_1-b_1|^2
+       \ll \rho^r b_0+q^{-1}\rho .
+\]
+Here the normalisation is exact, since $s+s(s-1)=N$.
+After restoring $\sigma^{t-1}$, the first term divided by $\Delta$
+is $O(b_0/(\rho\sigma))=o(1)$. The corresponding ratio for the second term is
+$O((q\rho^{s-1}\sigma)^{-1})=O((q\Delta)^{-1})=o(1)$. Sum over the $st$
+possible marked positions.
+\end{proof}

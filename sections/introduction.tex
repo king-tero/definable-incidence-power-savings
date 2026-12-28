@@ -1,0 +1,147 @@
+\section{Introduction}\label{sec:intro}
+
+Suppose that two points of $\F_q^4$ are joined when their coordinates
+satisfy a polynomial equation of bounded degree. We may choose the
+coefficients separately over every field. We may also discard as many
+vertices as we wish, by any rule. Can the graph left on the two sets
+avoid $K_{4,4}$ and still have order $q^7$ edges?
+
+If the vertex sets themselves are given by fixed first-order formulas,
+the sharp upper bound is of order $q^6$~\cite{Definable}. One reason
+for the drop is that a definable set cannot have size strictly between
+two consecutive integer powers of $q$, up to constant factors. This
+last step is lost as soon as the vertices can be chosen freely. Even
+the rational bicliques forced by the incidence geometry could in
+principle concentrate on vertices that we choose to discard.
+
+We prove that a power saving survives in every characteristic.
+We can even join two vertices if a prescribed system with auxiliary
+variables has a solution in the ground field.
+
+\subsection{Statement}
+
+Fix integers $s,t$ and a real constant $C>0$ with
+\begin{equation}\label{eq:range}
+       s\ge4,\qquad s\le t\le 2s-4 .
+\end{equation}
+Over $\F_q$, let $V,W$ and $E\subseteq V\times W$ be given by
+fixed first-order formulas in the language of rings. All tuple
+lengths are fixed. The formulas may have a fixed number of scalar
+parameters with arbitrary values in $\F_q$. Assume that both
+vertex sets have size at most $Cq^s$. A copy of $K_{s,t}$ may have
+its $s$ vertices on either side. Write $e(A,B)=|E\cap(A\times B)|$.
+
+\begin{theorem}\label{thm:main}
+There are constants $L,c>0$ depending only on the fixed data
+such that any $A\subseteq V$ and $B\subseteq W$ with
+\[
+                    e(A,B)\ge Lq^{2s-1-2/(s+t)}
+\]
+span at least $c\,e(A,B)$ pairwise edge-disjoint copies of $K_{s,t}$.
+\end{theorem}
+
+\begin{corollary}\label{cor:power}
+If $A,B$ span no $K_{s,t}$ in either orientation, then
+$e(A,B)=O(q^{2s-1-2/(s+t)})$. For $n=q^s$ the exponent in $n$ is
+$2-1/s-2/(s(s+t))$. In particular it is $27/16$ for $K_{4,4}$.
+\end{corollary}
+
+Here $n$ measures the ambient scale. A version for ordinary graphs
+is given in Section~\ref{sec:finish}. Examples in~\cite[Section~2]{Definable}
+already give $\gg q^{2s-2}$ edges without $K_{s,s}$. The correct
+exponent for arbitrary subsets lies between these two bounds.
+Dimension three is different. The projective norm graph
+of~\cite{ARS} gives a definable $K_{3,3}$-free example with
+$\gg q^5$ edges. One can express the quadratic extension in a
+basis and take a bipartite double cover of the loopless graph.
+
+
+\subsection{The field scale and earlier work}
+
+The bound of K\H ov\'ari, S\'os and Tur\'an~\cite{KST} has order
+$q^{2s-1}$ at the ambient scale. For Boolean combinations of
+polynomial equations on arbitrary point sets in equal dimensions
+$s$, the estimate of Milojevi\'c, Sudakov and
+Tomon~\cite[Theorem~1.3]{MST} gives the same order here. It applies
+over general fields and takes the actual sizes of the two point sets
+into account. They give matching constructions for balanced forbidden
+bicliques when the forbidden part size is at least the sum of
+the two dimensions. The comparison here uses $K_{s,s}$. For $t>s$,
+excluding $K_{s,t}$ also excludes $K_{t,t}$. For a planar result
+over prime fields see~\cite{Le}.
+
+For example, if both chosen sets have size comparable to
+$q^{s-\delta}$, our bound improves the exponent of $q$ in the
+classical estimate provided
+\[
+                        \delta<\frac{2s}{(s+t)(2s-1)} .
+\]
+For $s=t=4$ this condition reads $\delta<1/7$.
+We give no uniform improvement in the vertex count alone when
+the field may grow arbitrarily fast. The edges between chosen
+vertices are prescribed. If each selected vertex carries an
+additional parameter of its own, that parameter must be included
+in the ambient vertex budget.
+
+A different power saving for algebraic relations was obtained by
+Tartarotti~\cite[Theorem~1]{Tartarotti} over function fields with
+finite residue field. There the exponent saving is uniform in
+the residue field size, but the implied constant may depend on
+that size. We require a bound uniform in $q$ for the ground fields
+$\F_q$ themselves.
+
+\subsection{Why walks of grids enter the proof}
+
+Here is the difficulty already for $K_{4,4}$. Suppose the incidence
+has about $q^7$ edges. Even a square-root discrepancy bound on the
+full product allows an error of order $q^{8-1/2}$, larger than the
+count we seek to control. And the four columns of a complete grid
+may each be confined to a finite set as soon as we fix its four
+rows. Treating the columns as independent random choices would
+lose this dependence.
+
+Consider instead one incident pair in a grid. Hold fixed the other
+three rows and the other three columns. The chosen row can move
+along the curve cut out by those three columns, and the chosen
+column moves with it. Now change the six fixed vertices and
+repeat. We prove that after boundedly many steps the initial and
+final pairs can vary independently in the algebraic sense. For
+larger $s$ we move a star of several incident pairs together.
+
+The analytic counterpart is Theorem~\ref{thm:walk}. It gives a
+square-root saving in the normalised incidence operator when one
+fixed walk matrix has entries bounded by a constant times the
+reciprocal of the ambient number of starting vertices. The
+estimate holds after centring on a bounded definable partition.
+Its dense case is closely related to the square-root regularity
+theorem of Alswek~\cite{Alswek}, following the algebraic regularity
+results of Tao~\cite{Tao} and Pillay and Starchenko~\cite{PS}.
+We give a proof of the sparse estimate, adapting Alswek's
+extension-field and long-walk argument. The input in our proof is
+the earlier discrepancy estimate of~\cite{PS} together with
+finite covers and the point-count estimates specified in the
+appendix. A related norm estimate in~\cite[Section~2]{Spectral}
+uses a smoothness condition on a projective incidence. Here the
+walk hypothesis allows first-order restrictions on the edges.
+
+To explain the exponent, let $\rho$ and $\sigma$ be the two
+vertex densities on suitable cells of the final partition.
+The main term in the normalised grid count is of order
+$\Delta=\rho^s\sigma^t$. We retain both densities in a
+Cauchy--Schwarz estimate so that the error is
+$O(\sqrt{\Delta/q}+1/q)$. If the chosen edges number
+$a q^{2s-1}$, we can arrange $\rho\sigma\asymp a$ and orient
+the grid so that $\rho\ll\sigma$. Thus $\Delta\gg a^{(s+t)/2}$.
+This explains why the argument succeeds when $q a^{(s+t)/2}$
+tends to infinity.
+
+Section~\ref{sec:prelim} states the spectral estimate, proved in
+Appendix~\ref{sec:sqrt}, and finds the two vertex supports.
+Section~\ref{thin:section} recovers the geometry of~\cite{Definable}
+from a surviving graph whose density may tend to zero.
+Section~\ref{sec:grids} chooses the grids with legitimate rational
+labels. Sections~\ref{residual:section} and~\ref{sec:motion}
+establish the geometric walk criterion. Section~\ref{sec:count}
+counts the grids on our subsets, even with one edge prescribed
+to lie in a small deletion set. Section~\ref{sec:finish} deduces
+the packing theorem and its ordinary graph version.
