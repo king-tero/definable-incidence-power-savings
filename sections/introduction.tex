@@ -59,15 +59,21 @@ basis and take a bipartite double cover of the loopless graph.
 \subsection{The field scale and earlier work}
 
 The bound of K\H ov\'ari, S\'os and Tur\'an~\cite{KST} has order
-$q^{2s-1}$ at the ambient scale. For Boolean combinations of
-polynomial equations on arbitrary point sets in equal dimensions
-$s$, the estimate of Milojevi\'c, Sudakov and
-Tomon~\cite[Theorem~1.3]{MST} gives the same order here. It applies
-over general fields and takes the actual sizes of the two point sets
-into account. They give matching constructions for balanced forbidden
-bicliques when the forbidden part size is at least the sum of
-the two dimensions. The comparison here uses $K_{s,s}$. For $t>s$,
-excluding $K_{s,t}$ also excludes $K_{t,t}$. For a planar result
+$q^{2s-1}$ at the ambient scale. For a comparison with the algebraic graphs of
+Milojevi\'c, Sudakov and Tomon~\cite[Theorem~1.3]{MST}, take two
+sets of $\asymp q^s$ points in $\F_q^s$ with incidence given by a
+fixed Boolean combination of polynomial zero tests. At this scale
+one can see the bound $O(q^{2s-1})$ directly. Fix a column and
+discard tests constant in the row variables. Off a union of zero
+sets of size $O(q^{s-1})$, the remaining tests have constant answers.
+Thus the column has $O(q^{s-1})$ neighbours or misses only
+$O(q^{s-1})$ rows. Fewer than $t$ columns can be of the latter type
+for large $q$, since otherwise they share at least $t$ rows,
+giving a $K_{t,t}$ and hence a $K_{s,t}$. Summing gives the claim.
+This comparison uses no bound for unequal growth rates.
+The matching constructions in~\cite[Proposition~4.3]{MST}
+concern balanced forbidden bicliques with part size at least
+the sum of the two ambient dimensions. For a planar result
 over prime fields see~\cite{Le}.
 
 For example, if both chosen sets have size comparable to

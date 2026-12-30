@@ -1,6 +1,6 @@
 # Zarankiewicz bounds on arbitrary vertex subsets of definable graphs over finite fields
 
-Bernardo Quintero · 28 December 2026
+Bernardo Quintero · 30 December 2026
 
 [Article](subsets.pdf) · [LaTeX source](subsets.tex) · [Proof dependencies](SOURCES.md) · [Finite checks](checks/) · [Citation](CITATION.cff)
 
@@ -11,6 +11,10 @@ More generally, let $4\le s\le t\le 2s-4$. The vertex sets and incidence relatio
 $$e\ge Lq^{2s-1-2/(s+t)}$$
 
 edges, they contain at least $ce$ pairwise edge-disjoint copies of $K_{s,t}$. Here $L,c>0$ depend on the fixed data. Either orientation is allowed. For $s=t=4$ and ambient scale $n=q^4$ this gives the exponent $27/16$. The unrestricted extremal problem remains open.
+
+## Changes from version 1.1.0
+
+The statements and bounds are unchanged. Appendix B.2 explains the two incidence quotients and the passage to integral cuts. Appendix B.4 gives the algebraicity argument needed to remove the row parameters. The proof of Lemma 4.2 distinguishes the arguments for fibre integrality, the action on blocks and the action within a block. The [guide to the proof](SOURCES.md) locates the inputs in the companion and the spectral references.
 
 ## Reading guide
 

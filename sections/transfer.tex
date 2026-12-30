@@ -67,6 +67,53 @@ is a sufficient condition. In particular it need not give
 $a^{s+1}q\to\infty$, so the thinner-graph proposition of that
 article cannot by itself justify the transfer.
 
+\paragraph{Separability on the full incidence.}
+The degree moment argument of Section~\ref{thin:section} gives
+dimension $s$ for the parameter image in each of the two successive
+quotients. We recall how this replaces the positive-density input
+of~\cite[Section~3.4]{Definable}. Work over the algebraic closure
+on the smooth opens. In the first quotient we use the geometrically
+reduced column divisors after the radicial change
+of~\cite[Section~3.3]{Definable}. Represent a divisor by its full subspace of
+vanishing polynomials of bounded degree, the bound chosen large
+enough to include generators of its ideal. In a Grassmannian chart
+write the basis in reduced row form. A tangent vector giving zero
+normal variation makes every derivative polynomial vanish along
+the divisor. Each derivative is therefore in the same subspace,
+and all its pivot entries vanish. Thus the tangent vector is zero.
+
+Evaluation of the normal variations at general points of the divisor
+now spans the dual of the parameter tangent space. Choose $s$ points
+with independent evaluations. The projection of this star to its $s$
+input vertices has invertible differential between smooth spaces
+of dimension $s^2$. The map is therefore dominant and generically
+finite separable. When taking the row quotient after the column
+quotient, differentiate only in the column variable. For a fixed old row the old and new reduced equations
+in that variable differ by a unit near a general incidence. The normal
+evaluations change only by nonzero scalar factors. Thus the first
+test survives even an inseparable row quotient. Equality of two
+new column neighbourhoods would pull back to equality of the old
+ones. This preserves separation in the first direction as well.
+
+\paragraph{The two degrees.}
+We use the geometric construction of~\cite[Sections~4.1--4.2]{Definable}
+before choosing any twists. Its input is the incidence with separated
+neighbourhoods, geometrically integral single-vertex fibres and
+generically separable solution maps just obtained.
+If the field recording a component of a general two-row cut has
+nontrivial intersection with the compositum of the two individual
+row closures, the construction gives matching covers of the two
+vertex spaces, of the same degree $b>1$. Over a geometric edge a
+lift at either end specifies exactly one lift at the other.
+For $s$ input rows there are $b^s$ choices of lifts. Each old
+common column admits $b$ lifts, each determining all $s$ row lifts.
+Counting on a general fibre gives the new column degree
+$D_X^{\rm old}/b^{s-1}$, since the product of the row covers is
+geometrically integral and all choices over a general tuple lie
+on the good open. The reverse count gives $D_P^{\rm old}/b^{s-1}$.
+The lifted incidence is an \'etale base change on opens in either
+description. In particular the separability tests are preserved.
+
 \paragraph{Changing the incidence.}
 Each discarded closed edge locus costs $O(q^{2s-2})$ points.
 The potentially larger loss comes from passing to covers.
@@ -83,10 +130,36 @@ Frobenius image back to it. Sum this equality over the actual
 surviving edges, even if their set is arbitrary. One twist keeps
 at least their average number of lifts. At a fixed lifted label
 each old neighbour has at most one matched lift, preserving
-the two common-neighbour bounds. A nontrivial matching of
-degree $b$ divides both generic solution degrees by $b^{s-1}$
-by~\cite[(4.2)]{Definable}. These positive integers allow only
+the two common-neighbour bounds. As both solution degrees drop at every step, there are only
 boundedly many changes.
+
+At termination we use the component argument
+of~\cite[Sections~4.3--4.4]{Definable}. It concerns geometric
+solutions, including ones having no rational lifts. For each pair of
+the $s$ general rows choose a component of its common-column cut.
+Independence of the pair fields over the individual row closures
+and the trivial intersections at termination realise any such
+assignment by one common column. If the common-row cut of two
+general columns were reducible, the components of a generic
+four-edge square would record whether the two rows belong to the
+same component of that cut. Both answers would occur. Indeed every
+component dominating one pair space dominates the other by the
+dimension bound $(2s-1)+2(s-2)<4s-4$ for a nongeneral pair.
+
+For two distinct solutions of the same general $s$ rows, the columns
+are jointly general since their common rows vary in dimension at most
+$s-2$ and $2s+s(s-2)=s^2$. Equality of dimensions also makes the square
+on any two of the rows general in its component. For each row pair
+the answer is thus a function of the two chosen column components.
+Choose the two assignments to differ on the first pair, to make the
+solutions distinct. Pick the entries for the next two pairs on a
+triangle so that exactly two of the three answers are affirmative.
+This contradicts transitivity of equality. Thus the general
+two-column cut is irreducible. Uniqueness of the dominating square
+component then gives the same conclusion in the other orientation.
+Generic smoothness from the separable star maps and the complete
+intersection property give geometric reducedness as below. None of
+these arguments imposes a new lower bound on the surviving degrees.
 
 \paragraph{From two cuts to every proper cut.}
 The geometric inputs at termination are separated smooth
@@ -267,12 +340,84 @@ identity on $S_j$ therefore fails on a fixed constructible subset
 of dimension at most $s+j(s-1)-1$. Its rational point count is
 $O(q^{s-1}Q^j)$, where $Q=q^{s-1}$.
 
-To apply this observation, first make all finite constructions on
-finite covers of the input opens. Encode a finite configuration by
-its symmetric coefficients, including each marked incidence relation.
-Monodromy invariance and regularity of the input-row extension over
-an independent column tuple descend these coefficients to that tuple.
-Arithmetic invariance descends them to the ground field. Remove
+\paragraph{Removing the row parameters.}
+We explain why the configurations of
+\cite[Sections~16.2--17]{Definable} are defined over tuples of
+columns alone. This is needed before taking the union over all rows.
+Over $\kappa=\overline F$ take the field $K=\kappa(P^s)$ of the input
+rows and the splitting field $E/K$ of the common columns.
+For an independent ordered tuple $A$ of $j<s$ such columns, write
+$G_A$ for its pointwise stabiliser in $\Gal(E/K)$. Then
+\[
+ E^{G_A}=K(A),\qquad
+ K(A)\cap\overline{\kappa(A)}=\kappa(A).
+\]
+The second equality uses the regularity proved in
+Appendix~\ref{app:transfer-costs}. Invariance under $G_A$ gives
+membership in the first field. We must also know that each point
+of the configuration is algebraic over $\kappa(A)$.
+
+Here are the checks. We use independence of the inputs in each
+case. Write $D$ for the number of solution labels in the orientation
+at hand, and $u$ for the order of the field of the finite geometry
+when there is one.
+\begin{itemize}
+\item For $s\ge5$, labels outside the algebraic closure of a pair
+or a triple form a single orbit of its stabiliser, of size at least
+$3D/5$ or $2D/5$, respectively. These are the independent-extension
+and closure bounds of~\cite[Lemma~6.4 and Section~16.1]{Definable}.
+Indeed an independent $s$-tuple, supplied in both orientations in
+Section~\ref{thin:section}, meets a $j$-tuple closure in at most $j$
+labels by transcendence degree. Averaging its translates bounds the
+closure size by $jD/s$. The affine value $F(x,y,z)=x-y+z$ is fixed by the triple stabiliser
+and $2D/5>1$. In the projective case the $u-1$ further points of
+the pair line form an invariant set of size less than $3D/5$,
+since $D\ge u^2+u+1$. Neither construction can meet the corresponding
+independent orbit.
+\item For $s=4$ the lines in the geometries being excluded are
+defined as algebraic closures of pairs among the labels. In the
+affine case $u>2$, joining pairs of points already constructed
+gives the whole plane on an independent triple. In coordinates
+$0,e_1,e_2$, take $\tau\ne0,1$. The point $\alpha e_1+\beta e_2$
+off the axes is on the line joining $(\alpha/\tau)e_1$ to
+$(\beta/(1-\tau))e_2$. Thus the affine value belongs to the
+algebraic closure of the triple. The separate binary four-point
+case of Lemma~\ref{thin:quad} uses a closure of size four directly.
+\item In either projective case, joining the third vertex to the
+points of the first pair line gives the plane. Algebraicity follows
+by transitivity. The same holds for the coordinates in every marked
+incidence relation of this configuration.
+\end{itemize}
+
+In an affine chart encode each finite relation $\mathcal R$ by
+\[
+ \prod_{(z_1,\ldots,z_l)\in\mathcal R}
+ \left(T_0+\sum_{i,\nu}z_{i,\nu}T_{i,\nu}\right).
+\]
+Factorisation into linear factors monic in $T_0$ recovers the relation,
+even if its points are not individually rational. The coefficients
+are algebraic over $\kappa(A)$ by the checks above, and belong to
+$K(A)$ by invariance. Hence they lie in $\kappa(A)$. The independent
+component is unique and the constructions are preserved by the
+arithmetic normaliser as in~\cite[Sections~16--17]{Definable}.
+The coefficients therefore descend to $F(A)$.
+
+\paragraph{The two families.}
+For the affine collisions use the closure of the graph
+$(a_0,c,d)\mapsto F(a_0,d,c)$ on the open of $X^3$ where the
+operation is defined. Equation~\eqref{thin:affine-identities}
+eliminates the auxiliary neighbour $b$ even when it is chosen
+separately on every row. For the projective collisions take the
+closure of the tuples $(x,y,z,w)$ with $w$ in the descended plane
+of the first three points, over its defining open. This family is
+finite over that open. The choice of a third rational point of a
+line affects which tuples are counted, but all lie in the same
+family. Both closures have dimension at most $3s$, before any
+restriction to retained vertices. In applying
+\eqref{thin:dependent-stars} we use only tuples of distinct points.
+
+\paragraph{Exceptional loci.}
+Work on finite covers of the input opens. Remove
 branch, coincidence and undefined-map loci. For identities involving
 derived points, test the identity on the finite cover carrying all
 those points and remove the finite image of its failure locus.

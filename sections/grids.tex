@@ -228,6 +228,23 @@ Over $B_*$ they give a geometrically connected finite \'etale
 cover $Z\to B_*$. Its sheets fall into $D_X$ blocks indexed by
 the underlying common columns.
 
+We recall why the row change used here preserves this last
+integrality assertion about the incidence. Restrict $R_0\to P$ to the
+open where it is finite \'etale. Let $I_0=R_0\times_P I$.
+For $I_0\to X$ the fibre square has dimension $3s-2$ over the
+open where the map is smooth of relative dimension $s-1$.
+Pairs over the same underlying row have dimension at most $2s-1$.
+For distinct underlying rows a nongeneral pair would give at most
+$(2s-1)+(s-2)=3s-3$ dimensions, by separation. Thus every component
+dominating $X$ dominates $R_0^2$. Over its generic point the double
+cut is geometrically integral by Proposition~\ref{thin:geometry}.
+There is only one dominating component. If the geometric generic
+fibre over $X$ were reducible, pairs on the same component and pairs
+on different components would give two distinct invariant unions
+of components of the square. Smoothness provides reducedness.
+This argument uses the geometry of the double cut in addition to
+integrality of the row cover.
+
 \paragraph{Choosing the blocks.}
 For $s=4$ the selected-list conclusion of
 \cite[Proposition~27.3]{Definable} has exactly the required length.
@@ -251,6 +268,54 @@ fixes a mark in the common model of a block. In this application the
 inverse image of $J$ is the entire geometric group. Thus the stable
 orbit of Proposition~27.1 consists of all the sheets of $Z$.
 
+\paragraph{Why the block action and the kernel survive.}
+Here we explain the inputs to this application of the two propositions.
+Over $\overline F(P^s)$ let $E$ split the old solutions. Let $Q_0$
+be the compositum of the Galois closures of the row cover on the $s$
+independent row variables. Its group is a product $B^s$ over the
+algebraically closed constant field. Since $J$ is simple, a drop
+in the image on the solutions after extension to $Q_0$ would imply
+$E\subseteq Q_0$. In the resulting quotient onto $J$ the factor
+images would be commuting normal subgroups generating $J$. Row
+permutations preserve both fields and permute the factor images
+transitively. This is impossible for a nonabelian simple $J$.
+Thus the action also survives the smaller change to the row labels.
+
+For the kernel, fix one old solution $x$. Over the field
+$K_x=\overline F(P^s)(x)$ the rows vary independently through $x$.
+For each $i$ choose a finite Galois extension $C_i$ of
+$\overline F(x,p_i)$ containing the separate separable label and
+certificate data for that edge, including all their conjugates.
+The compositum $C_*=K_x C_1\cdots C_s$ contains the lifted base
+and every mark over $x$.
+
+The residual argument of~\cite[Section~26.1]{Definable} fixes $x$
+and all rows but $p_j$, and takes algebraically closed constants
+in those fixed variables. The other rows cut out an integral curve
+of common columns. For a general other column $y$ on this curve,
+the pair $(x,y)$ is general and its common-row variety is
+geometrically integral. No exceptional $y\ne x$ can support a
+component dominating the row neighbourhood of $x$, since the two
+neighbourhood divisors would agree. This gives a transitive group
+on the other solutions, normal in $J_x$ by extension of constants.
+In the three cases here $J_x$ is $M_{11},M_{22}$ or $M_{23}$,
+respectively, hence is nonabelian simple. So this group is $J_x$.
+
+It follows that the subgroup of $\Gal(EC_*/K_x)$ fixing every
+$C_i$ with $i\ne j$ projects onto $J_x$. For two distinct indices
+take the commutator of the corresponding subgroups. Both preserve
+each $C_i$ by normality over the corresponding edge field, and
+at least one fixes it pointwise. The commutator
+fixes $C_*$ and still projects onto $[J_x,J_x]=J_x$.
+Consequently the permutation on the other blocks of any geometric
+block stabiliser element can be cancelled while fixing the entire
+block of $x$ pointwise. The block stabiliser and the kernel have
+the same image inside that block. Transport to all blocks gives
+$\operatorname{pr}_i K=H$ as asserted. The degree-eleven action of
+$M_{11}$ at $s=4$ is outside this argument. Its extra character is
+handled in~\cite[Section~26.2]{Definable} before Proposition~27.3.
+
+\paragraph{Marking the chosen list.}
 It suffices to find an element in $\theta K$ whose coordinates on
 the required blocks are $H$-conjugate to $\xi$. This is the setup of
 \cite[Theorem~21.1]{Definable}. For $M_{23}$ we may correct any
